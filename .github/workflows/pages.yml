@@ -54,7 +54,7 @@ jobs:
           SERVER_PID=$!
           trap "kill $SERVER_PID || true" EXIT
           sleep 1
-          for path in "/" "/assets/css/tokens.css" "/assets/css/layout.css" "/assets/css/components.css" "/assets/js/app.js"; do
+          for path in "/" "/assets/css/tokens.css" "/assets/css/layout.css" "/assets/css/components.css" "/assets/js/app.js" "/assets/images/grain-paper.png" "/assets/images/grain-slate.png"; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:8787${path}")
             echo "${path} -> HTTP ${code}"
             test "$code" -eq 200

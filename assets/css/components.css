@@ -1427,35 +1427,44 @@
 
 /* --------------------------------------------------------------------------
    11. Native Top-Layer <dialog> Drawers (Dossier & Mobile Nav)
-   Follows MWG dialog + light-dismiss + prevent-page-scroll + top-layer exit
+   Zero blur, zero overlay transition flicker, fixed header + scrollable body
    -------------------------------------------------------------------------- */
+@keyframes kes-drawer-in {
+  from {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kes-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 dialog {
   padding: 0;
   border: 0;
   color: var(--ink);
   background-color: var(--paper-elevated);
-  opacity: 0;
-  transition-property: opacity, transform, display, overlay;
-  transition-duration: 220ms;
-  transition-timing-function: var(--ease-architect);
-  /* Separate after transition so shorthand doesn't reset it in older browsers */
-  transition-behavior: allow-discrete;
+  overflow: hidden;
 }
 
 dialog:modal {
-  /* Prevent scroll gestures inside modal from chaining to page behind */
   overscroll-behavior: contain;
 }
 
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgba(14, 17, 22, 0);
-  /* Solid translucent scrim avoids full-screen blur flicker & lag over SVG noise textures */
-  transition-property: background-color, display, overlay;
-  transition-duration: 200ms;
-  transition-timing-function: ease-out;
-  transition-behavior: allow-discrete;
+  background-color: rgba(14, 17, 22, 0.56);
 }
 
 .dossier-dialog {
@@ -1470,7 +1479,6 @@ dialog::backdrop {
   max-block-size: 100dvh;
   border-inline-start: 1px solid var(--rule-ui);
   box-shadow: -8px 0 24px rgba(0, 0, 0, 0.22);
-  contain: layout paint;
 }
 
 .mobile-dialog {
@@ -1485,69 +1493,38 @@ dialog::backdrop {
   background-color: var(--band-contrast);
   color: var(--band-contrast-ink);
   border-inline-start: 1px solid var(--band-contrast-rule);
-  contain: layout paint;
 }
 
-@media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
-  .dossier-dialog,
-  .mobile-dialog {
-    transform: translate3d(16px, 0, 0);
-  }
+dialog[open] {
+  display: flex;
+  flex-direction: column;
 }
 
-:is(dialog[open]):where(:not([data-closing])) {
-  opacity: 1;
-
-  @starting-style {
-    opacity: 0;
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: kes-drawer-in 180ms var(--ease-architect) both;
   }
 
-  @media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
-    transform: translate3d(0, 0, 0);
-
-    @starting-style {
-      transform: translate3d(16px, 0, 0);
-    }
-  }
-
-  &::backdrop {
-    background-color: rgba(14, 17, 22, 0.56);
-
-    @starting-style {
-      background-color: rgba(14, 17, 22, 0);
-    }
-  }
-}
-
-@media (max-width: 640px) {
-  dialog,
-  dialog::backdrop {
-    transition-duration: 160ms;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  dialog,
-  dialog::backdrop {
-    transition-duration: 100ms;
+  dialog[open]::backdrop {
+    animation: kes-fade-in 150ms ease-out both;
   }
 }
 
 .dossier__inner {
   display: flex;
   flex-direction: column;
-  min-block-size: 100%;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
 }
 
 .dossier__header {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 2;
+  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 1.15rem 1.5rem;
+  padding: 1.1rem 1.5rem;
   background-color: var(--paper-elevated);
   border-block-end: 1px solid var(--rule-soft);
 }
@@ -1590,9 +1567,14 @@ dialog::backdrop {
 }
 
 .dossier__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 1.5rem;
   display: grid;
   gap: 1.35rem;
+  align-content: start;
 }
 
 .dossier__img {

@@ -28,23 +28,23 @@ html {
 /* Legacy WebKit fallback when scrollbar-color is unsupported */
 @supports not (scrollbar-color: auto) {
   html,
-  .dossier-dialog {
+  .dossier__body {
     scrollbar-width: auto;
   }
 
   html::-webkit-scrollbar,
-  .dossier-dialog::-webkit-scrollbar {
+  .dossier__body::-webkit-scrollbar {
     width: 10px;
     height: 10px;
   }
 
   html::-webkit-scrollbar-track,
-  .dossier-dialog::-webkit-scrollbar-track {
+  .dossier__body::-webkit-scrollbar-track {
     background: var(--scrollbar-track);
   }
 
   html::-webkit-scrollbar-thumb,
-  .dossier-dialog::-webkit-scrollbar-thumb {
+  .dossier__body::-webkit-scrollbar-thumb {
     background: var(--scrollbar-thumb);
     border-radius: 999px;
     border: 2px solid var(--scrollbar-track);
@@ -161,7 +161,7 @@ main > :is(h1)[tabindex="-1"]:focus {
   text-decoration: none;
 }
 
-/* Textured Surface Helpers (both light & dark modes) */
+/* Textured Surface Helpers (PNG alpha grain blends natively with zero GPU filter lag) */
 .surface-paper {
   position: relative;
   isolation: isolate;
@@ -170,7 +170,6 @@ main > :is(h1)[tabindex="-1"]:focus {
     var(--tex-active-canvas),
     radial-gradient(ellipse 90% 60% at 15% 10%, var(--paper-glow-a), transparent 65%),
     radial-gradient(ellipse 80% 55% at 88% 92%, var(--paper-glow-b), transparent 65%);
-  background-blend-mode: var(--paper-blend), normal, normal;
   color: var(--ink);
 }
 
@@ -181,7 +180,6 @@ main > :is(h1)[tabindex="-1"]:focus {
   background-image:
     var(--tex-active-canvas),
     linear-gradient(180deg var(--in-oklab), var(--paper-alt-a), var(--paper-alt-b));
-  background-blend-mode: var(--paper-blend), normal;
   color: var(--ink);
 }
 
@@ -194,7 +192,6 @@ main > :is(h1)[tabindex="-1"]:focus {
     var(--tex-active-contrast),
     radial-gradient(ellipse 72% 55% at 85% 22%, var(--contrast-glow-a), transparent 65%),
     radial-gradient(ellipse 65% 50% at 10% 85%, var(--contrast-glow-b), transparent 65%);
-  background-blend-mode: var(--paper-blend), normal, normal;
   color: var(--band-contrast-ink);
 }
 
@@ -215,10 +212,9 @@ main > :is(h1)[tabindex="-1"]:focus {
   border-block-end-color: var(--band-contrast-rule);
 }
 
-/* Performance: defer heavy below-the-fold sections (never applied to hero) */
+/* Keep sections rendered normally to avoid top-layer dialog flicker */
 .deferred-band {
-  content-visibility: auto;
-  contain-intrinsic-size: auto none auto 780px;
+  /* Intentionally empty */
 }
 
 /* Hairline section eyebrows */
@@ -308,8 +304,7 @@ main > :is(h1)[tabindex="-1"]:focus {
   display: flex;
   align-items: center;
   overflow-x: clip;
-  background-color: var(--header-bg);
-  backdrop-filter: blur(12px);
+  background-color: var(--header-bg-compact);
   border-block-end: 1px solid var(--header-rule);
   color: var(--header-ink);
   transition: background-color var(--dur-med) var(--ease-architect),
@@ -547,8 +542,7 @@ main > :is(h1)[tabindex="-1"]:focus {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  background: var(--rail-bg);
-  backdrop-filter: blur(8px);
+  background: var(--paper-elevated);
   border: 1px solid var(--rail-border);
   border-radius: 999px;
 }

@@ -19,11 +19,9 @@ export const SITE_CONFIG = {
   email: 'dkachhot12@gmail.com',
 
   // FormSubmit free email endpoint (reCAPTCHA enabled by default).
-  // When CONTACT_EMAIL is set in GitHub Repo Variables, app.js automatically
-  // posts to https://formsubmit.co/<email> with _captcha="true".
-  // Set formEndpoint explicitly to override (e.g. FormSubmit hashed alias URL).
+  // Uses the hashed FormSubmit alias so the form action doesn't expose the raw email.
   useFormSubmit: true,
-  formEndpoint: '',
+  formEndpoint: 'https://formsubmit.co/a1622f6d78ac51264ab6d912703b612c',
 
   responseSla: 'Reply & fixed quote within 24 business hours',
   availability: 'Accepting Q1 / Q2 fabrication packages',
