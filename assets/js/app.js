@@ -970,7 +970,7 @@ function initRfqForm() {
   const resolveFormEndpoint = () => {
     if (SITE_CONFIG.formEndpoint) return SITE_CONFIG.formEndpoint.trim();
     if (SITE_CONFIG.useFormSubmit && SITE_CONFIG.email && !SITE_CONFIG.email.endsWith('.example')) {
-      return `https://formsubmit.co/${encodeURIComponent(SITE_CONFIG.email)}`;
+      return `https://formsubmit.co/${SITE_CONFIG.email}`;
     }
     return '';
   };

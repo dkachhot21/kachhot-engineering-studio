@@ -1469,9 +1469,8 @@ dialog::backdrop {
   block-size: 100dvh;
   max-block-size: 100dvh;
   border-inline-start: 1px solid var(--rule-ui);
-  box-shadow: -10px 0 28px rgba(0, 0, 0, 0.24);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.22);
   contain: layout paint;
-  will-change: transform, opacity;
 }
 
 .mobile-dialog {
@@ -1487,13 +1486,12 @@ dialog::backdrop {
   color: var(--band-contrast-ink);
   border-inline-start: 1px solid var(--band-contrast-rule);
   contain: layout paint;
-  will-change: transform, opacity;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
   .dossier-dialog,
   .mobile-dialog {
-    transform: translate3d(20px, 0, 0);
+    transform: translate3d(16px, 0, 0);
   }
 }
 
@@ -1504,11 +1502,11 @@ dialog::backdrop {
     opacity: 0;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
+  @media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
     transform: translate3d(0, 0, 0);
 
     @starting-style {
-      transform: translate3d(20px, 0, 0);
+      transform: translate3d(16px, 0, 0);
     }
   }
 
@@ -1518,6 +1516,13 @@ dialog::backdrop {
     @starting-style {
       background-color: rgba(14, 17, 22, 0);
     }
+  }
+}
+
+@media (max-width: 640px) {
+  dialog,
+  dialog::backdrop {
+    transition-duration: 160ms;
   }
 }
 

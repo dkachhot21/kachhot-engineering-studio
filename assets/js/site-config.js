@@ -16,7 +16,7 @@ export const SITE_CONFIG = {
   // whatsappNumber: digits only, include country code (no +, spaces, or dashes)
   whatsappNumber: '919000000000',
   displayPhone: '+91 90000 00000 (placeholder)',
-  email: 'hello@kachhotengineering.example',
+  email: 'dkachhot12@gmail.com',
 
   // FormSubmit free email endpoint (reCAPTCHA enabled by default).
   // When CONTACT_EMAIL is set in GitHub Repo Variables, app.js automatically

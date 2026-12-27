@@ -90,9 +90,9 @@ def main():
             if f'{attr}="' not in tag:
                 fail(f"<img> missing {attr}: {tag[:80]}")
 
-    # Local href/src asset references exist
+    # Local href/src asset references exist (strip optional ?v= cache-buster)
     for m in re.finditer(r'(?:src|href)="(assets/[^"]+)"', html):
-        check_file_exists(m.group(1))
+        check_file_exists(m.group(1).split("?", 1)[0])
 
     # Image references inside data.js exist
     data_path = os.path.join(ROOT, "assets/js/data.js")

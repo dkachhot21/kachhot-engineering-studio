@@ -119,6 +119,25 @@ jobs:
           PY
           node --check assets/js/site-config.js
 
+      - name: Stamp cache-busting version on CSS & JS assets
+        run: |
+          VER="${GITHUB_SHA::7}"
+          python3 - <<PY
+          import re
+          ver = "${VER}"
+
+          html = open("index.html", encoding="utf-8").read()
+          html = re.sub(r'(assets/(?:css|js)/[^"?]+\.(?:css|js))(?:\?v=[^"]*)?', rf'\1?v={ver}', html)
+          open("index.html", "w", encoding="utf-8").write(html)
+
+          app = open("assets/js/app.js", encoding="utf-8").read()
+          app = re.sub(r"('\./(?:site-config|data)\.js)(?:\?v=[^']*)?'", rf"\1?v={ver}'", app)
+          open("assets/js/app.js", "w", encoding="utf-8").write(app)
+          print(f"Stamped asset version ?v={ver}")
+          PY
+          node --check assets/js/app.js
+          python3 scripts/validate.py
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
