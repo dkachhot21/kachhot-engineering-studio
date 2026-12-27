@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kachhot Engineering Studio (KES) — Structural Steel Design, Detailing &amp; Checking</title>
+    <meta
+      name="description"
+      content="Principal-led structural steel design, detailing, manual checking, connection design, and fabrication support serving US, India, Australia, and UK clients. Tekla, SDS/2, AISC, IS 800, AS 4100, and Eurocode 3."
+    >
+    <meta name="color-scheme" content="light dark">
+    <script>
+      try {
+        const savedScheme = localStorage.getItem('color-scheme');
+        if (savedScheme === 'light' || savedScheme === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+        }
+      } catch {}
+    </script>
+    <meta name="theme-color" content="#181b20">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Kachhot Engineering Studio (KES) — Structural Steel &amp; BIM">
+    <meta
+      property="og:description"
+      content="Fabrication-ready structural steel detailing, connection design, and dual manual QA checking from India for US, IN, AU, and UK fabricators."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/hero-steel-frame.jpg">
+
+    <!-- Inline SVG Monogram Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='3' fill='%23181b20'/%3E%3Cpath d='M9 9h18v4h-7v10h7v4H9v-4h7V13H9z' fill='%23f3efe7'/%3E%3Crect x='25' y='16' width='4' height='4' fill='%23b44f3e'/%3E%3C/svg%3E"
+    >
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    >
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Kachhot Engineering Studio (KES)",
+        "description": "Principal-led structural steel design, detailing, checking, connection design, and fabrication support serving US, India, Australia, and UK clients.",
+        "areaServed": ["US", "IN", "AU", "GB"],
+        "serviceType": [
+          "Structural Steel Detailing",
+          "Miscellaneous Steel Detailing",
+          "Connection Design",
+          "BIM Coordination",
+          "Fabrication Support",
+          "Manual Drawing Checking"
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+    <!-- Scroll Progress Datum Indicator -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Shrinking Sticky Header -->
+    <header class="site-header" id="site-header">
+      <div class="site-header__inner">
+        <a href="#hero" class="brand" aria-label="Kachhot Engineering Studio Home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M5 4h14v3h-5.5v10H19v3H5v-3h5.5V7H5V4Z" fill="currentColor"></path>
+              <rect x="16.5" y="10" width="3" height="4" fill="#E28370"></rect>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name" data-brand-name>Kachhot Engineering Studio</span>
+            <span class="brand__sub">Steel Design · Detailing · QA</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary">
+          <ul class="primary-nav__list">
+            <li><a class="primary-nav__link" href="#regions">Regions</a></li>
+            <li><a class="primary-nav__link" href="#services">Services</a></li>
+            <li><a class="primary-nav__link" href="#process">Process</a></li>
+            <li><a class="primary-nav__link" href="#work">Samples</a></li>
+            <li><a class="primary-nav__link" href="#engagement">Terms</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            title="Switch light or dark theme"
+          >
+            <span class="theme-toggle__to-dark">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"></path>
+              </svg>
+              <span class="visually-hidden">Switch to dark theme</span>
+            </span>
+            <span class="theme-toggle__to-light">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.9"></circle>
+                <path d="M12 2.5v2.5M12 19v2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2.5 12H5M19 12h2.5M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path>
+              </svg>
+              <span class="visually-hidden">Switch to light theme</span>
+            </span>
+          </button>
+          <a href="#rfq" class="btn btn--primary btn--header">Request a Quote</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-controls="mobile-nav-dialog"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Desktop Right-Edge Chapter Rail (scroll-snap synced) -->
+    <nav class="chapter-rail" aria-label="Page sections">
+      <ul class="chapter-rail__list">
+        <li>
+          <a class="chapter-rail__link" href="#hero" aria-label="Jump to Overview" aria-current="location">
+            <span class="chapter-rail__dot" aria-hidden="true"></span>
+            <span class="chapter-rail__tooltip" aria-hidden="true">01 Overview</span>
+          </a>
+        </li>
+        <li>
+          <a class="chapter-rail__link" href="#regions" aria-label="Jump to Regions and Codes">
+            <span class="chapter-rail__dot" aria-hidden="true"></span>
+            <span class="chapter-rail__tooltip" aria-hidden="true">02 Regions</span>
+          </a>
+        </li>
+        <li>
+          <a class="chapter-rail__link" href="#studio" aria-label="Jump to Principal Model">
+            <span class="chapter-rail__dot" aria-hidden="true"></span>
+            <span class="chapter-rail__tooltip" aria-hidden="true">03 Studio</span>
+          </a>
+        </li>
+        <li>
+          <a class="chapter-rail__link" href="#services" aria-label="Jump to Services">
+            <span class="chapter-rail__dot" aria-hidden="true"></span>
+            <span class="chapter-rail__tooltip" aria-hidden="true">04 Services</span>
+          </a>
+        </li>
+        <li>
+          <a class="chapter-rail__link" href="#process" aria-label="Jump to Process">
+            <span class="chapter-rail__dot" aria-hidden="true"></span>
+            <span class="chapter-rail__tooltip" aria-hidden="true">05 Process</span>
+          </a>
+        </li>
+        <li>
+          <a class="chapter-rail__link" href="#work" aria-label="Jump to Samples">
+            <span class="chapter-rail__dot" aria-hidden="true"></span>
+            <span class="chapter-rail__tooltip" aria-hidden="true">06 Samples</span>
+          </a>
+        </li>
+        <li>
+          <a class="chapter-rail__link" href="#engagement" aria-label="Jump to Engagement and Timezones">
+            <span class="chapter-rail__dot" aria-hidden="true"></span>
+            <span class="chapter-rail__tooltip" aria-hidden="true">07 Terms</span>
+          </a>
+        </li>
+        <li>
+          <a class="chapter-rail__link" href="#rfq" aria-label="Jump to Request a Quote">
+            <span class="chapter-rail__dot" aria-hidden="true"></span>
+            <span class="chapter-rail__tooltip" aria-hidden="true">08 Quote</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <main>
+      <!-- 01. Hero Band (Cast Slate) -->
+      <section class="hero surface-slate" id="hero" data-snap-section aria-labelledby="main-content">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <span class="hero__kicker">India · Serving US, IN, AU &amp; UK</span>
+            <h1 id="main-content" tabindex="-1">
+              Fabrication-ready structural steel, from concept to checked drawing.
+            </h1>
+            <p class="hero__subtitle">
+              One accountable principal engineer planning, designing, modeling, and manually checking
+              every package — backed by a focused production team delivering clean Tekla, SDS/2,
+              and CNC-ready steel outputs.
+            </p>
+            <div class="hero__actions">
+              <a href="#rfq" class="btn btn--primary">Request a Quote</a>
+              <a href="#work" class="btn btn--secondary">Explore Sample Vault</a>
+            </div>
+            <div class="hero__specs" aria-label="Studio credentials">
+              <div class="spec-stat">
+                <span class="spec-stat__value" data-exp-years>4+</span>
+                <span class="spec-stat__label">Years Full-Lifecycle</span>
+              </div>
+              <div class="spec-stat">
+                <span class="spec-stat__value">4 Regions</span>
+                <span class="spec-stat__label">AISC · IS · AS · EC3</span>
+              </div>
+              <div class="spec-stat">
+                <span class="spec-stat__value">24 hrs</span>
+                <span class="spec-stat__label">Quote Turnaround</span>
+              </div>
+            </div>
+          </div>
+
+          <figure class="hero__media tick-box" style="margin: 0;">
+            <div class="plate-frame">
+              <img
+                src="assets/images/hero-steel-frame.jpg"
+                alt="Close-up of a matte dark charcoal structural steel bolted gusset-plate moment connection under warm directional terracotta light"
+                width="1152"
+                height="864"
+                fetchpriority="high"
+              >
+              <figcaption class="plate-frame__caption">
+                <span>Plate 01 · Moment Connection Detail</span>
+                <span class="plate-frame__code">REV-A · IFC</span>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 02. Regions, Standards & Software Strip (Paper Vellum) -->
+      <section class="band surface-paper" id="regions" data-snap-section aria-labelledby="regions-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow">02 · Codes &amp; Markets</span>
+            <h2 id="regions-heading" tabindex="-1">Built for the standards your shop fabricates to.</h2>
+            <p class="section-lead">
+              Select your region to inspect supported design codes, drafting conventions, and IST
+              working-hour overlap — and pre-fill your quote brief automatically.
+            </p>
+          </div>
+
+          <div class="regions-grid reveal">
+            <div class="region-tabs" role="tablist" aria-label="Target regions">
+              <button type="button" class="region-tab" role="tab" id="region-tab-US" data-region="US" aria-selected="true" aria-controls="region-detail">
+                <span class="region-tab__code">US · Imperial</span>
+                <span class="region-tab__name">United States</span>
+              </button>
+              <button type="button" class="region-tab" role="tab" id="region-tab-IN" data-region="IN" aria-selected="false" aria-controls="region-detail">
+                <span class="region-tab__code">IN · Metric</span>
+                <span class="region-tab__name">India</span>
+              </button>
+              <button type="button" class="region-tab" role="tab" id="region-tab-AU" data-region="AU" aria-selected="false" aria-controls="region-detail">
+                <span class="region-tab__code">AU · Metric</span>
+                <span class="region-tab__name">Australia</span>
+              </button>
+              <button type="button" class="region-tab" role="tab" id="region-tab-UK" data-region="UK" aria-selected="false" aria-controls="region-detail">
+                <span class="region-tab__code">UK · Metric</span>
+                <span class="region-tab__name">United Kingdom</span>
+              </button>
+            </div>
+
+            <div class="region-detail tick-box" id="region-detail" role="tabpanel" aria-live="polite">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <div class="software-strip reveal">
+            <span class="software-strip__label">Core Platforms &amp; Formats</span>
+            <ul class="software-list">
+              <li>Tekla Structures</li>
+              <li>SDS/2</li>
+              <li>AutoCAD</li>
+              <li>Revit Structure</li>
+              <li>IDEA StatiCa</li>
+              <li>DSTV · NC1 · KSS · IFC</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. Principal + Small Team Model (Paper Alt) -->
+      <section class="band surface-paper-alt deferred-band" id="studio" data-snap-section aria-labelledby="studio-heading">
+        <div class="container studio-split">
+          <figure class="studio-photo reveal" style="margin: 0;">
+            <img
+              src="assets/images/atelier-drafting.jpg"
+              alt="Overhead studio view of cotton vellum rolled structural plans, heavy matte black hex bolt, steel scale ruler, mechanical pencil, and terracotta notebook"
+              width="1152"
+              height="864"
+              loading="lazy"
+            >
+            <figcaption>
+              <span>Kachhot Engineering Studio</span>
+              <span data-contact-city>Gujarat, India</span>
+            </figcaption>
+          </figure>
+
+          <div class="reveal">
+            <span class="eyebrow">03 · Direct Accountability</span>
+            <h2 id="studio-heading" tabindex="-1">Work with the engineer who plans, details, and checks your steel.</h2>
+            <p class="section-lead" style="margin-block-start: 1rem;">
+              Large detailing factories route you through sales reps and junior queues. Here, one
+              experienced principal stays inside your project from bid estimate to shop issue —
+              supported by a trusted small team for parallel delivery speed.
+            </p>
+            <ul class="pillars-list">
+              <li class="pillar-item">
+                <span class="pillar-item__num">01</span>
+                <div>
+                  <h3 class="pillar-item__title">Zero Lost-in-Translation Handoffs</h3>
+                  <p class="pillar-item__desc">Speak directly on WhatsApp or email with the person resolving your RFIs and setting erection sequences.</p>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-item__num">02</span>
+                <div>
+                  <h3 class="pillar-item__title">Small Team Capacity When Schedules Compress</h3>
+                  <p class="pillar-item__desc">Multiple detailers ramp up cleanly for urgent shop packages while design standards stay consistent.</p>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-item__num">03</span>
+                <div>
+                  <h3 class="pillar-item__title">Human Manual Checking on Every Sheet</h3>
+                  <p class="pillar-item__desc">Automated model clashes aren't enough — every bolt clearance, weld callout, and assembly dimension is checked line by line.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. Services & Deliverables Ledger (Cast Slate) -->
+      <section class="band surface-slate deferred-band" id="services" data-snap-section aria-labelledby="services-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow">04 · Services &amp; Outputs</span>
+            <h2 id="services-heading" tabindex="-1">Every deliverable a fabricator, engineer, or contractor expects.</h2>
+            <p class="section-lead">
+              Select a discipline to inspect exact drawings, calculation packs, and CNC/BIM files
+              included with each scope.
+            </p>
+          </div>
+
+          <div class="services-layout reveal">
+            <div class="service-list" id="service-list" role="tablist" aria-orientation="vertical" aria-label="Engineering disciplines">
+              <!-- Populated by app.js -->
+            </div>
+            <div class="service-panel" id="service-panel" role="tabpanel" aria-live="polite">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. Pinned 4-Step Lifecycle Process (Paper Vellum) -->
+      <section class="band surface-paper deferred-band" id="process" data-snap-section aria-labelledby="process-heading">
+        <div class="container process-layout">
+          <div class="process-rail">
+            <div>
+              <span class="eyebrow">05 · How We Deliver</span>
+              <h2 id="process-heading" tabindex="-1">Controlled from scope review to IFC release.</h2>
+              <p class="section-lead" style="margin-block-start: 0.9rem;">
+                A predictable four-phase pipeline engineered to surface RFIs early and protect shop
+                fabrication dates.
+              </p>
+            </div>
+            <ol class="process-index" id="process-index" aria-label="Delivery phases">
+              <!-- Populated by app.js -->
+            </ol>
+          </div>
+
+          <div class="process-steps" id="process-steps">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. Interactive Drafting Curtain & Sample Vault (Paper Alt) -->
+      <section class="band surface-paper-alt deferred-band" id="work" data-snap-section aria-labelledby="work-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow">06 · Proof &amp; Sample Vault</span>
+            <h2 id="work-heading" tabindex="-1">Precision between 3D steel reality and workshop drawing.</h2>
+            <p class="section-lead">
+              Drag the divider below to compare fabrication linework against built steel geometry,
+              then filter representative project dossiers across US, India, Australia, and UK.
+            </p>
+          </div>
+
+          <!-- Comparison Curtain Slider (touch-action: pan-y preserves page scrolling) -->
+          <div class="curtain-section reveal">
+            <div class="curtain-copy">
+              <h3>Model-to-Sheet Accuracy</h3>
+              <p style="color: var(--ink-muted);">
+                Clean orthographic geometry, unambiguous bolt gauge lines, and verified weld access
+                translate straight from Tekla/SDS/2 models onto shop floor sheets and CNC beamlines.
+              </p>
+              <div class="curtain-controls">
+                <label class="curtain-controls__label" for="curtain-range">
+                  <span>Reveal Fabrication Drawing</span>
+                  <span id="curtain-readout">50% drawing</span>
+                </label>
+                <input
+                  type="range"
+                  id="curtain-range"
+                  class="curtain-range"
+                  min="5"
+                  max="95"
+                  value="50"
+                  aria-label="Compare fabrication linework drawing and 3D bolted steel connection"
+                >
+              </div>
+            </div>
+
+            <div class="curtain-viewer tick-box" id="curtain-viewer">
+              <img
+                class="curtain-viewer__base"
+                src="assets/images/hero-steel-frame.jpg"
+                alt="Completed matte dark steel gusset-plate moment connection with heavy hex bolts"
+                width="1152"
+                height="864"
+                loading="lazy"
+              >
+              <img
+                class="curtain-viewer__overlay"
+                src="assets/images/blueprint-steel-detail.jpg"
+                alt="Orthographic technical steel fabrication drawing on warm cotton vellum paper"
+                width="1152"
+                height="864"
+                loading="lazy"
+              >
+              <div class="curtain-viewer__divider" aria-hidden="true"></div>
+              <div class="curtain-viewer__knob" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+                </svg>
+              </div>
+              <span class="curtain-viewer__tag curtain-viewer__tag--left" aria-hidden="true">Shop Drawing</span>
+              <span class="curtain-viewer__tag curtain-viewer__tag--right" aria-hidden="true">Built Steel</span>
+            </div>
+          </div>
+
+          <!-- Sample Vault Search & Filter Controls -->
+          <search aria-label="Filter sample packages">
+            <div class="vault-toolbar">
+              <div class="filter-group" role="group" aria-label="Filter samples by region or type">
+                <button type="button" class="filter-btn" data-filter="ALL" aria-pressed="true">All</button>
+                <button type="button" class="filter-btn" data-filter="US" aria-pressed="false">US</button>
+                <button type="button" class="filter-btn" data-filter="IN" aria-pressed="false">IN</button>
+                <button type="button" class="filter-btn" data-filter="AU" aria-pressed="false">AU</button>
+                <button type="button" class="filter-btn" data-filter="UK" aria-pressed="false">UK</button>
+                <button type="button" class="filter-btn" data-filter="Misc. Steel" aria-pressed="false">Misc. Steel</button>
+                <button type="button" class="filter-btn" data-filter="Connections" aria-pressed="false">Connections</button>
+              </div>
+              <span class="vault-count" id="vault-count" aria-live="polite">Showing 4 of 4 sample packages</span>
+            </div>
+          </search>
+
+          <div class="sample-grid" id="sample-grid">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. Engagement Models & Timezone Overlap (Cast Slate) -->
+      <section class="band surface-slate deferred-band" id="engagement" data-snap-section aria-labelledby="engagement-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow">07 · Commercial Clarity</span>
+            <h2 id="engagement-heading" tabindex="-1">Straightforward engagement models &amp; global overlap.</h2>
+            <p class="section-lead">
+              No vague "lowest price guaranteed" promises — just fair engineering rates aligned to
+              scope complexity and predictable working-hour handoffs across four timezones.
+            </p>
+          </div>
+
+          <div class="engagement-grid reveal">
+            <article class="engagement-item">
+              <span class="engagement-item__tag">Most Popular</span>
+              <h3 class="engagement-item__title">Fixed Lump-Sum</h3>
+              <p class="engagement-item__desc">Clear fixed fee for well-defined commercial frames, stairs, and misc. steel packages with milestone billing.</p>
+            </article>
+            <article class="engagement-item">
+              <span class="engagement-item__tag">Fabricators</span>
+              <h3 class="engagement-item__title">Per-Ton Rate</h3>
+              <p class="engagement-item__desc">Predictable tonnage-based pricing for recurring structural packages to simplify your own bid estimating.</p>
+            </article>
+            <article class="engagement-item">
+              <span class="engagement-item__tag">Overflow QA</span>
+              <h3 class="engagement-item__title">Hourly Advisory</h3>
+              <p class="engagement-item__desc">Principal support for independent checking, connection studies, RFI cleanup, or urgent drawing revisions.</p>
+            </article>
+            <article class="engagement-item">
+              <span class="engagement-item__tag">Partnerships</span>
+              <h3 class="engagement-item__title">Dedicated Seat</h3>
+              <p class="engagement-item__desc">Reserved weekly capacity led directly by the principal — your flexible detailing studio without payroll overhead.</p>
+            </article>
+          </div>
+
+          <div class="table-wrap reveal">
+            <table class="tz-table">
+              <caption>Daily Working-Hour Overlap from India (IST · UTC+5:30)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Target Region</th>
+                  <th scope="col">Client Local Window</th>
+                  <th scope="col">Primary Standards</th>
+                  <th scope="col">Preferred Handoff</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">United States (EST / CST / PST)</th>
+                  <td>Live sync mornings/evenings; overnight turnaround</td>
+                  <td>AISC 360 / 303, OSHA, AWS D1.1</td>
+                  <td>Email, WhatsApp &amp; RFI log</td>
+                </tr>
+                <tr>
+                  <th scope="row">India (IST)</th>
+                  <td>Full 9:30 AM – 7:00 PM IST direct collaboration</td>
+                  <td>IS 800, IS 875, IS 1893, IS 2062</td>
+                  <td>Phone, WhatsApp &amp; Email</td>
+                </tr>
+                <tr>
+                  <th scope="row">Australia (AEST / AEDT)</th>
+                  <td>4–5 hrs direct overlap from early morning IST</td>
+                  <td>AS 4100, AS/NZS 5131, AS 1657</td>
+                  <td>WhatsApp, Email &amp; IFC model</td>
+                </tr>
+                <tr>
+                  <th scope="row">United Kingdom (GMT / BST)</th>
+                  <td>4–5 hrs direct afternoon IST overlap</td>
+                  <td>BS EN 1993 (EC3), BS EN 1090, BS 5395</td>
+                  <td>Email, WhatsApp &amp; PDF sets</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. Simple Email Enquiry Form & Direct WhatsApp Redirect -->
+      <section class="band surface-paper deferred-band" id="rfq" data-snap-section aria-labelledby="rfq-heading">
+        <div class="container rfq-grid">
+          <div class="rfq-aside reveal">
+            <div>
+              <span class="eyebrow">08 · Start a Project</span>
+              <h2 id="rfq-heading" tabindex="-1">Send an enquiry. Get a reply within 24 hours.</h2>
+              <p class="section-lead" style="margin-block-start: 0.9rem;">
+                Share a quick overview and the form sends directly to email. Prefer an instant
+                message? Use the standalone WhatsApp button below.
+              </p>
+            </div>
+
+            <div class="rfq-direct">
+              <div class="rfq-direct__row">
+                <span class="rfq-direct__label">Email</span>
+                <a class="rfq-direct__value" data-contact-email href="mailto:hello@kachhotengineering.example">
+                  hello@kachhotengineering.example
+                </a>
+              </div>
+              <div class="rfq-direct__row">
+                <span class="rfq-direct__label">WhatsApp / Call</span>
+                <span class="rfq-direct__value" data-contact-phone>+91 90000 00000 (placeholder)</span>
+              </div>
+              <div class="rfq-direct__row">
+                <span class="rfq-direct__label">Studio Location</span>
+                <span class="rfq-direct__value" data-contact-city>Gujarat, India</span>
+              </div>
+              <a
+                class="btn btn--whatsapp"
+                data-whatsapp-direct
+                href="#rfq"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="margin-block-start: 0.35rem; justify-self: start;"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3a9 9 0 0 0-7.74 13.6L3 21l4.55-1.2A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                  <path d="M9.2 8.7c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.2-.2.3 0 .5.3.6 1 1.4 1.8 1.9.3.2.4.1.6-.1l.5-.5c.2-.2.4-.2.6-.1l1.5.7c.2.1.4.2.4.4 0 .5-.3 1.2-.9 1.6-.5.3-1.2.5-2.1.2-1.1-.4-2.5-1.2-3.7-2.4-1.2-1.2-1.9-2.5-2.2-3.6-.3-.8 0-1.5.4-2Z" fill="currentColor"></path>
+                </svg>
+                Chat on WhatsApp
+              </a>
+            </div>
+
+            <p class="rfq-note">
+              <strong>Have drawings to share?</strong> Mention a Google Drive, WeTransfer, or
+              Dropbox link in your enquiry details — or attach PDF/DWG files right inside the email
+              draft that opens.
+            </p>
+          </div>
+
+          <form class="rfq-form tick-box reveal" id="rfq-form" aria-labelledby="rfq-heading" novalidate>
+            <!-- Honeypot for basic spam filtering (hidden from assistive tech) -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="rfq-website">Website</label>
+              <input type="text" id="rfq-website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="rfq-name">Name <span class="req-mark" aria-hidden="true">*</span></label>
+                <span id="name-hint" class="hint">Your full name.</span>
+                <input
+                  type="text"
+                  id="rfq-name"
+                  name="name"
+                  required
+                  autocomplete="name"
+                  enterkeyhint="next"
+                  aria-describedby="name-hint"
+                  data-error="name-error"
+                >
+                <div id="name-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Please enter your name.
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="rfq-email">Email <span class="req-mark" aria-hidden="true">*</span></label>
+                <span id="email-hint" class="hint">Format: name@company.com</span>
+                <input
+                  type="email"
+                  id="rfq-email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  enterkeyhint="next"
+                  aria-describedby="email-hint"
+                  data-error="email-error"
+                >
+                <div id="email-error" class="error-msg">
+                  <span role="img" aria-label="Error">!</span> Enter a valid email address (e.g. name@company.com).
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="rfq-company">Company</label>
+              <span id="company-hint" class="hint">Optional — firm, fabricator, or studio name.</span>
+              <input
+                type="text"
+                id="rfq-company"
+                name="company"
+                autocomplete="organization"
+                enterkeyhint="next"
+                aria-describedby="company-hint"
+              >
+            </div>
+
+            <fieldset class="fieldset-group">
+              <legend>Region <span class="req-mark" aria-hidden="true">*</span></legend>
+              <div class="radio-row">
+                <label class="radio-pill" for="reg-us">
+                  <input type="radio" id="reg-us" name="region" value="US" checked>
+                  <span>US</span>
+                </label>
+                <label class="radio-pill" for="reg-in">
+                  <input type="radio" id="reg-in" name="region" value="IN">
+                  <span>India</span>
+                </label>
+                <label class="radio-pill" for="reg-au">
+                  <input type="radio" id="reg-au" name="region" value="AU">
+                  <span>Australia</span>
+                </label>
+                <label class="radio-pill" for="reg-uk">
+                  <input type="radio" id="reg-uk" name="region" value="UK">
+                  <span>UK</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="rfq-details">Details for enquiry <span class="req-mark" aria-hidden="true">*</span></label>
+              <span id="details-hint" class="hint">Brief scope, approximate size, timeline, or drawing link.</span>
+              <textarea
+                id="rfq-details"
+                name="details"
+                required
+                minlength="10"
+                enterkeyhint="done"
+                aria-describedby="details-hint"
+                data-error="details-error"
+              ></textarea>
+              <div id="details-error" class="error-msg">
+                <span role="img" aria-label="Error">!</span> Please add brief enquiry details (at least 10 characters).
+              </div>
+            </div>
+
+            <div class="rfq-actions">
+              <button type="submit" class="btn btn--primary" id="btn-send-email">
+                Send Enquiry via Email
+              </button>
+            </div>
+
+            <div class="rfq-status" id="rfq-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer surface-slate">
+      <div class="container">
+        <div class="footer-grid">
+          <div style="display: grid; gap: 1rem; align-content: start;">
+            <a href="#hero" class="brand" aria-label="Kachhot Engineering Studio Top">
+              <span class="brand__mark" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 4h14v3h-5.5v10H19v3H5v-3h5.5V7H5V4Z" fill="currentColor"></path>
+                  <rect x="16.5" y="10" width="3" height="4" fill="#E28370"></rect>
+                </svg>
+              </span>
+              <span class="brand__text">
+                <span class="brand__name" data-brand-name>Kachhot Engineering Studio</span>
+                <span class="brand__sub">Principal-Led Structural Steel</span>
+              </span>
+            </a>
+            <p style="font-size: var(--text-sm); color: var(--ink-inverse-muted);">
+              Full-lifecycle structural steel design, detailing, checking, and fabrication support
+              delivered from India for fabricators, engineers, and contractors in the US, India,
+              Australia, and UK.
+            </p>
+          </div>
+
+          <nav aria-label="Footer navigation">
+            <h2 class="footer-heading">Navigation</h2>
+            <ul class="footer-links">
+              <li><a href="#regions">Regions &amp; Codes</a></li>
+              <li><a href="#studio">Principal Model</a></li>
+              <li><a href="#services">Services &amp; Outputs</a></li>
+              <li><a href="#process">Delivery Process</a></li>
+              <li><a href="#work">Sample Vault</a></li>
+              <li><a href="#rfq">Request a Quote</a></li>
+            </ul>
+          </nav>
+
+          <div>
+            <h2 class="footer-heading">Direct Contact</h2>
+            <ul class="footer-links">
+              <li><a data-contact-email href="mailto:hello@kachhotengineering.example">hello@kachhotengineering.example</a></li>
+              <li><a data-whatsapp-direct href="#rfq" target="_blank" rel="noopener noreferrer">WhatsApp Direct</a></li>
+              <li style="color: var(--ink-inverse-muted); font-size: var(--text-sm);" data-contact-city>Gujarat, India</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> <span data-brand-name>Kachhot Engineering Studio</span>. Placeholder brand &amp; contact details configurable in site-config.js.</span>
+          <span>Hosted on GitHub Pages · Zero Backend</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Single Non-Intrusive WhatsApp Quick Launcher -->
+    <a
+      class="whatsapp-dock"
+      data-whatsapp-direct
+      href="#rfq"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Message Kachhot Engineering Studio on WhatsApp"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3a9 9 0 0 0-7.74 13.6L3 21l4.55-1.2A9 9 0 1 0 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+        <path d="M9.2 8.7c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.2-.2.3 0 .5.3.6 1 1.4 1.8 1.9.3.2.4.1.6-.1l.5-.5c.2-.2.4-.2.6-.1l1.5.7c.2.1.4.2.4.4 0 .5-.3 1.2-.9 1.6-.5.3-1.2.5-2.1.2-1.1-.4-2.5-1.2-3.7-2.4-1.2-1.2-1.9-2.5-2.2-3.6-.3-.8 0-1.5.4-2Z" fill="currentColor"></path>
+      </svg>
+      <span class="whatsapp-dock__text">WhatsApp</span>
+    </a>
+
+    <!-- Native <dialog>: Sample Project Dossier Slide-Over -->
+    <dialog class="dossier-dialog" id="dossier-dialog" closedby="any" aria-labelledby="dossier-title">
+      <div class="dossier__inner">
+        <div class="dossier__header">
+          <span class="dossier__kicker">Sample Project Dossier</span>
+          <button type="button" class="dialog-close" data-close-dialog aria-label="Close project dossier">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="dossier__body" id="dossier-content">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Native <dialog>: Mobile Navigation Drawer -->
+    <dialog class="mobile-dialog" id="mobile-nav-dialog" closedby="any" aria-labelledby="mobile-nav-title">
+      <div class="mobile-nav__inner">
+        <div class="mobile-nav__top">
+          <h1 id="mobile-nav-title" style="font-size: 1.05rem;" data-brand-short>KES</h1>
+          <button type="button" class="dialog-close" data-close-dialog aria-label="Close navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+            </svg>
+          </button>
+        </div>
+        <nav aria-label="Mobile navigation">
+          <ul class="mobile-nav__list">
+            <li><a class="mobile-nav__link" href="#regions">Regions &amp; Codes</a></li>
+            <li><a class="mobile-nav__link" href="#studio">Principal Model</a></li>
+            <li><a class="mobile-nav__link" href="#services">Services &amp; Outputs</a></li>
+            <li><a class="mobile-nav__link" href="#process">Delivery Process</a></li>
+            <li><a class="mobile-nav__link" href="#work">Sample Vault</a></li>
+            <li><a class="mobile-nav__link" href="#engagement">Engagement &amp; Terms</a></li>
+          </ul>
+        </nav>
+        <a href="#rfq" class="btn btn--primary" style="margin-block-start: 0.5rem;">Request a Quote</a>
+      </div>
+    </dialog>
+
+    <script type="module" src="assets/js/app.js"></script>
+  </body>
+</html>

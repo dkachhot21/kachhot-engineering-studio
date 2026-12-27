@@ -1,0 +1,689 @@
+/* ==========================================================================
+   Layout, Textures, Cross-Device Scroll Capture & Accessibility Foundations
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  background-color: var(--slate);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  text-align: start;
+  -webkit-text-size-adjust: 100%;
+
+  /* Cross-device, cross-input scroll capture on the root scroller.
+     'proximity' never traps tall content, trackpad inertia, or keyboard paging. */
+  scroll-snap-type: y proximity;
+  scroll-padding-top: var(--header-height-compact);
+  overflow-x: clip;
+  accent-color: var(--brand-color);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+/* Legacy WebKit fallback when scrollbar-color is unsupported */
+@supports not (scrollbar-color: auto) {
+  html,
+  .dossier-dialog {
+    scrollbar-width: auto;
+  }
+
+  html::-webkit-scrollbar,
+  .dossier-dialog::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  html::-webkit-scrollbar-track,
+  .dossier-dialog::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  html::-webkit-scrollbar-thumb,
+  .dossier-dialog::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+    border: 2px solid var(--scrollbar-track);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-block-size: 100svh;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+img {
+  block-size: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-3xl);
+  font-weight: 600;
+}
+
+h2 {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0;
+  max-inline-size: 62ch;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Focus indicators (WCAG 2.4.7 / 2.4.11) */
+:where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.surface-slate :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline-color: var(--accent-on-dark);
+}
+
+/* Programmatically focused section targets shouldn't flash a thick ring */
+[data-snap-section] > :is(h1, h2)[tabindex="-1"]:focus,
+main > :is(h1)[tabindex="-1"]:focus {
+  outline: none;
+}
+
+[data-snap-section] > :is(h1, h2)[tabindex="-1"]:focus-visible {
+  outline: 2px dashed var(--accent);
+  outline-offset: 6px;
+}
+
+/* Canonical visually-hidden utility (keeps element in accessibility tree) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--slate);
+  color: var(--ink-inverse);
+  border: 2px solid var(--accent-on-dark);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+/* Textured Surface Helpers */
+.surface-paper {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--paper);
+  background-image:
+    var(--tex-active-canvas),
+    radial-gradient(ellipse 90% 60% at 15% 10%, var(--paper-glow-a), transparent 65%),
+    radial-gradient(ellipse 80% 55% at 88% 92%, var(--paper-glow-b), transparent 65%);
+  background-blend-mode: var(--paper-blend), normal, normal;
+  color: var(--ink);
+}
+
+.surface-paper-alt {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--paper-deep);
+  background-image:
+    var(--tex-active-canvas),
+    linear-gradient(180deg var(--in-oklab), var(--paper-alt-a), var(--paper-alt-b));
+  background-blend-mode: var(--paper-blend), normal;
+  color: var(--ink);
+}
+
+.surface-slate {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--slate);
+  background-image:
+    var(--tex-slate-grain),
+    radial-gradient(ellipse 70% 55% at 85% 22%, rgba(180, 79, 62, 0.14), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 10% 85%, rgba(65, 75, 92, 0.22), transparent 65%);
+  background-blend-mode: normal, normal, normal;
+  color: var(--ink-inverse);
+}
+
+/* Container & Section Band Cadence */
+.container {
+  inline-size: min(100% - (var(--gutter) * 2), var(--container-max));
+  margin-inline: auto;
+}
+
+.band {
+  padding-block: var(--section-pad-y);
+  overflow-x: clip;
+  scroll-snap-align: start;
+  scroll-margin-top: var(--header-height-compact);
+  border-block-end: 1px solid var(--rule-soft);
+}
+
+.surface-slate.band {
+  border-block-end-color: var(--rule-dark);
+}
+
+/* Performance: defer heavy below-the-fold sections (never applied to hero) */
+.deferred-band {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 780px;
+}
+
+/* Hairline section eyebrows */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+  margin-block-end: 0.9rem;
+}
+
+.surface-slate .eyebrow {
+  color: var(--accent-on-dark);
+}
+
+.eyebrow::before {
+  content: "";
+  inline-size: 1.5rem;
+  block-size: 1px;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.section-header {
+  display: grid;
+  gap: 1rem;
+  margin-block-end: clamp(2.25rem, 4vw, 3.5rem);
+  max-inline-size: 48rem;
+}
+
+.section-lead {
+  font-size: var(--text-lg);
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.surface-slate .section-lead {
+  color: var(--ink-inverse-muted);
+}
+
+/* Top Datum Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  z-index: 160;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-progress__bar {
+  block-size: 100%;
+  inline-size: 100%;
+  background: linear-gradient(90deg var(--in-oklab), var(--accent), var(--accent-on-dark));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes kes-grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress__bar {
+      animation: kes-grow-progress auto linear both;
+      animation-timeline: scroll(block root);
+    }
+  }
+}
+
+/* Shrinking Sticky Header */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 120;
+  min-block-size: var(--header-height-initial);
+  display: flex;
+  align-items: center;
+  background-color: color-mix(in oklab, var(--slate) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-block-end: 1px solid rgba(243, 239, 231, 0.1);
+  color: var(--ink-inverse);
+  transition: background-color var(--dur-med) var(--ease-architect),
+    border-color var(--dur-med) var(--ease-architect),
+    box-shadow var(--dur-med) var(--ease-architect);
+}
+
+.site-header.is-compact {
+  min-block-size: var(--header-height-compact);
+  background-color: color-mix(in oklab, var(--slate-deep) 96%, transparent);
+  border-block-end-color: rgba(243, 239, 231, 0.16);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.65);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes kes-shrink-header {
+      from {
+        min-block-size: 5.25rem;
+        background-color: rgba(24, 27, 32, 0.88);
+        border-block-end-color: rgba(243, 239, 231, 0.09);
+      }
+      to {
+        min-block-size: 3.85rem;
+        background-color: rgba(17, 19, 23, 0.96);
+        border-block-end-color: rgba(243, 239, 231, 0.18);
+        box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.65);
+      }
+    }
+
+    .site-header {
+      animation: kes-shrink-header auto linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0px 120px;
+    }
+  }
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  inline-size: min(100% - (var(--gutter) * 2), var(--container-max));
+  margin-inline: auto;
+  padding-block: 0.4rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--ink-inverse);
+  flex-shrink: 0;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  border: 1px solid var(--accent-on-dark);
+  background-color: var(--slate-elevated);
+  border-radius: var(--radius-xs);
+  color: var(--ink-inverse);
+  flex-shrink: 0;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+}
+
+.brand__sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-inverse-muted);
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2vw, 1.75rem);
+}
+
+.primary-nav__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.85rem, 1.8vw, 1.65rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.primary-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.5rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-inverse-muted);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-snappy);
+}
+
+.primary-nav__link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0.35rem;
+  block-size: 2px;
+  background-color: var(--accent-on-dark);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--dur-fast) var(--ease-architect);
+}
+
+.primary-nav__link:hover,
+.primary-nav__link[aria-current="location"] {
+  color: var(--ink-inverse);
+}
+
+.primary-nav__link:hover::after,
+.primary-nav__link[aria-current="location"]::after {
+  transform: scaleX(1);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.55rem;
+  min-block-size: 2.55rem;
+  padding: 0.45rem;
+  border: 1px solid rgba(243, 239, 231, 0.28);
+  border-radius: var(--radius-xs);
+  background: var(--slate-elevated);
+  color: var(--ink-inverse);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent-on-dark);
+  color: var(--accent-on-dark);
+}
+
+/* Default (Light rendered): offer Dark icon/action */
+.theme-toggle__to-light {
+  display: none;
+}
+
+.theme-toggle__to-dark {
+  display: inline-flex;
+}
+
+/* Dark rendered (via OS preference without light override, OR explicit dark meta) */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle__to-dark {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle__to-light {
+    display: inline-flex;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle__to-dark {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle__to-light {
+  display: inline-flex;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding: 0.45rem;
+  border: 1px solid rgba(243, 239, 231, 0.25);
+  border-radius: var(--radius-xs);
+  background: var(--slate-elevated);
+  color: var(--ink-inverse);
+  cursor: pointer;
+}
+
+/* Desktop Right-Edge Chapter Rail (scroll-snap state sync target) */
+.chapter-rail {
+  position: fixed;
+  inset-inline-end: clamp(0.65rem, 1.4vw, 1.35rem);
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  z-index: 90;
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .chapter-rail {
+    display: block;
+  }
+}
+
+.chapter-rail__list {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  background: color-mix(in oklab, var(--slate) 62%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(243, 239, 231, 0.14);
+  border-radius: 999px;
+}
+
+.chapter-rail__link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink-inverse-muted);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.chapter-rail__dot {
+  inline-size: 0.42rem;
+  block-size: 0.42rem;
+  border-radius: 999px;
+  background-color: rgba(243, 239, 231, 0.45);
+  transition: transform var(--dur-fast) var(--ease-architect),
+    background-color var(--dur-fast) ease;
+}
+
+.chapter-rail__link:hover .chapter-rail__dot,
+.chapter-rail__link.is-pending .chapter-rail__dot {
+  transform: scale(1.45);
+  background-color: var(--ink-inverse);
+}
+
+.chapter-rail__link[aria-current="location"] {
+  background-color: color-mix(in oklab, var(--accent) 28%, transparent);
+}
+
+.chapter-rail__link[aria-current="location"] .chapter-rail__dot {
+  transform: scale(1.65);
+  background-color: var(--accent-on-dark);
+}
+
+.chapter-rail__tooltip {
+  position: absolute;
+  inset-inline-end: calc(100% + 0.65rem);
+  white-space: nowrap;
+  padding: 0.28rem 0.6rem;
+  border-radius: var(--radius-xs);
+  background-color: var(--slate);
+  color: var(--ink-inverse);
+  border: 1px solid var(--rule-dark);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(4px);
+  transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.chapter-rail__link:hover .chapter-rail__tooltip,
+.chapter-rail__link:focus-visible .chapter-rail__tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Scroll Entry Reveal (MWG view() timeline + IO fallback) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes kes-sheet-enter {
+      from {
+        opacity: 0.01;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      animation: kes-sheet-enter auto var(--ease-architect) both;
+      animation-timeline: view();
+      animation-range: entry 4% entry 34%;
+    }
+  }
+
+  /* Fallback classes used only when CSS view() timeline is unsupported */
+  .js-reveal-ready .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 520ms var(--ease-architect), transform 520ms var(--ease-architect);
+  }
+
+  .js-reveal-ready .reveal.is-in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Navigation Breakpoint */
+@media (max-width: 920px) {
+  .primary-nav,
+  .header-actions .btn--header {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+/* Forced Colors / High Contrast Mode Support */
+@media (forced-colors: active) {
+  .surface-paper,
+  .surface-paper-alt,
+  .surface-slate {
+    background-image: none;
+  }
+
+  .site-header,
+  .card,
+  .btn,
+  .sample-card,
+  .service-row,
+  .chapter-rail__list,
+  .whatsapp-dock,
+  dialog {
+    border: 1px solid CanvasText;
+  }
+
+  .chapter-rail__link[aria-current="location"] .chapter-rail__dot {
+    background-color: Highlight;
+  }
+}
