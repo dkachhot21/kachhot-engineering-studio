@@ -18,9 +18,11 @@ export const SITE_CONFIG = {
   displayPhone: '+91 90000 00000 (placeholder)',
   email: 'hello@kachhotengineering.example',
 
-  // Optional zero-backend AJAX email endpoint (FormSubmit / Web3Forms).
-  // Leave blank to use native mailto: draft + Copy Brief fallback.
-  // Example FormSubmit: 'https://formsubmit.co/ajax/your-email@domain.com'
+  // FormSubmit free email endpoint (reCAPTCHA enabled by default).
+  // When CONTACT_EMAIL is set in GitHub Repo Variables, app.js automatically
+  // posts to https://formsubmit.co/<email> with _captcha="true".
+  // Set formEndpoint explicitly to override (e.g. FormSubmit hashed alias URL).
+  useFormSubmit: true,
   formEndpoint: '',
 
   responseSla: 'Reply & fixed quote within 24 business hours',

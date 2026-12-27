@@ -1436,7 +1436,7 @@ dialog {
   background-color: var(--paper-elevated);
   opacity: 0;
   transition-property: opacity, transform, display, overlay;
-  transition-duration: 280ms;
+  transition-duration: 220ms;
   transition-timing-function: var(--ease-architect);
   /* Separate after transition so shorthand doesn't reset it in older browsers */
   transition-behavior: allow-discrete;
@@ -1450,11 +1450,11 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgba(17, 19, 23, 0);
-  backdrop-filter: blur(3px);
+  background-color: rgba(14, 17, 22, 0);
+  /* Solid translucent scrim avoids full-screen blur flicker & lag over SVG noise textures */
   transition-property: background-color, display, overlay;
-  transition-duration: 280ms;
-  transition-timing-function: var(--ease-architect);
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
   transition-behavior: allow-discrete;
 }
 
@@ -1469,7 +1469,9 @@ dialog::backdrop {
   block-size: 100dvh;
   max-block-size: 100dvh;
   border-inline-start: 1px solid var(--rule-ui);
-  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.35);
+  box-shadow: -10px 0 28px rgba(0, 0, 0, 0.24);
+  contain: layout paint;
+  will-change: transform, opacity;
 }
 
 .mobile-dialog {
@@ -1484,12 +1486,14 @@ dialog::backdrop {
   background-color: var(--band-contrast);
   color: var(--band-contrast-ink);
   border-inline-start: 1px solid var(--band-contrast-rule);
+  contain: layout paint;
+  will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .dossier-dialog,
   .mobile-dialog {
-    transform: translateX(28px);
+    transform: translate3d(20px, 0, 0);
   }
 }
 
@@ -1501,18 +1505,18 @@ dialog::backdrop {
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
 
     @starting-style {
-      transform: translateX(28px);
+      transform: translate3d(20px, 0, 0);
     }
   }
 
   &::backdrop {
-    background-color: rgba(17, 19, 23, 0.62);
+    background-color: rgba(14, 17, 22, 0.56);
 
     @starting-style {
-      background-color: rgba(17, 19, 23, 0);
+      background-color: rgba(14, 17, 22, 0);
     }
   }
 }

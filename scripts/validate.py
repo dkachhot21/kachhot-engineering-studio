@@ -75,9 +75,11 @@ def main():
     if handlers:
         fail(f"Inline event handlers found: {handlers}")
 
-    # Every form control with an id has an associated <label for="...">
+    # Every visible form control with an id has an associated <label for="...">
     for m in re.finditer(r'<(input|select|textarea)\b[^>]*\bid="([^"]+)"[^>]*>', html, flags=re.I):
-        tag, cid = m.group(1), m.group(2)
+        full_tag, tag, cid = m.group(0), m.group(1), m.group(2)
+        if 'type="hidden"' in full_tag.lower():
+            continue
         if f'for="{cid}"' not in html:
             fail(f"Missing <label for=\"{cid}\"> for <{tag}>")
 
@@ -107,7 +109,8 @@ def main():
         fail("Missing #rfq-form in index.html")
     else:
         form_html = form_match.group(0)
-        found_names = set(re.findall(r'\bname="([^"]+)"', form_html)) - {"website"}
+        hidden_controls = {"website", "_honey", "_captcha", "_template", "_subject", "_next"}
+        found_names = set(re.findall(r'\bname="([^"]+)"', form_html)) - hidden_controls
         if found_names != expected_names:
             fail(f"Form fields mismatch: expected {sorted(expected_names)}, got {sorted(found_names)}")
 

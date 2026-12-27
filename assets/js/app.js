@@ -588,6 +588,7 @@ function initSampleVault() {
         alt="${project.imageAlt}"
         width="1152"
         height="864"
+        decoding="async"
       >
       <div>
         <span class="dossier__kicker">${project.region} · ${project.category} · ${project.code}</span>
@@ -648,7 +649,7 @@ function initSampleVault() {
     const items =
       filter === 'ALL'
         ? SAMPLE_PROJECTS
-        : SAMPLE_PROJECTS.filter((p) => p.region === filter || p.category === filter);
+        : SAMPLE_PROJECTS.filter((p) => p.category === filter);
 
     grid.innerHTML = '';
     items.forEach((project) => {
@@ -950,14 +951,40 @@ function initRfqForm() {
     announceText(message);
   };
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  // Populate FormSubmit _next return URL so visitors return to this page after reCAPTCHA
+  const nextInput = form.querySelector('#rfq-next');
+  if (nextInput && window.location.protocol.startsWith('http')) {
+    nextInput.value = `${window.location.origin}${window.location.pathname}?enquiry=sent#rfq`;
+  }
 
+  // Show confirmation banner when returning from FormSubmit submission
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('enquiry') === 'sent') {
+    showStatus('Thank you — your enquiry has been sent. We will reply within 24 business hours.', 'ok');
+    params.delete('enquiry');
+    const cleanQuery = params.toString();
+    const cleanUrl = `${window.location.pathname}${cleanQuery ? `?${cleanQuery}` : ''}${window.location.hash}`;
+    window.history.replaceState({}, '', cleanUrl);
+  }
+
+  const resolveFormEndpoint = () => {
+    if (SITE_CONFIG.formEndpoint) return SITE_CONFIG.formEndpoint.trim();
+    if (SITE_CONFIG.useFormSubmit && SITE_CONFIG.email && !SITE_CONFIG.email.endsWith('.example')) {
+      return `https://formsubmit.co/${encodeURIComponent(SITE_CONFIG.email)}`;
+    }
+    return '';
+  };
+
+  form.addEventListener('submit', async (e) => {
     // Honeypot check
     const hp = form.querySelector('#rfq-website');
-    if (hp && hp.value.trim() !== '') return;
+    if (hp && hp.value.trim() !== '') {
+      e.preventDefault();
+      return;
+    }
 
     if (!form.checkValidity()) {
+      e.preventDefault();
       const invalidFields = [...form.querySelectorAll(':invalid')].filter(
         (el) => el.matches('input, select, textarea') && el.type !== 'hidden'
       );
@@ -972,6 +999,20 @@ function initRfqForm() {
       }
       return;
     }
+
+    const endpoint = resolveFormEndpoint();
+
+    // Case 1: Native FormSubmit POST (shows built-in Google reCAPTCHA & emails directly)
+    if (endpoint && endpoint.includes('formsubmit.co') && !endpoint.includes('/ajax/')) {
+      form.action = endpoint;
+      form.method = 'POST';
+      emailBtn.disabled = true;
+      emailBtn.textContent = 'Opening verification…';
+      // Allow native form submit to proceed so FormSubmit presents its reCAPTCHA check
+      return;
+    }
+
+    e.preventDefault();
 
     const fd = new FormData(form);
     const data = {
@@ -994,16 +1035,18 @@ function initRfqForm() {
       data.details,
     ].join('\n');
 
-    if (SITE_CONFIG.formEndpoint) {
+    // Case 2: Explicit AJAX / Web3Forms / custom relay endpoint
+    if (endpoint) {
       emailBtn.disabled = true;
       const origLabel = emailBtn.textContent;
       emailBtn.textContent = 'Sending…';
       try {
-        const res = await fetch(SITE_CONFIG.formEndpoint, {
+        const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             _subject: `Enquiry (${data.region}) — ${data.name}`,
+            _captcha: 'true',
             ...data,
           }),
         });
@@ -1020,9 +1063,10 @@ function initRfqForm() {
       return;
     }
 
+    // Case 3: Fallback while CONTACT_EMAIL is still a .example placeholder
     window.location.href = buildMailtoUrl(data, brief);
     showStatus(
-      `Email draft opened for ${SITE_CONFIG.email}. Review and hit send (or attach drawings before sending).`,
+      `Email draft opened for ${SITE_CONFIG.email}. Set CONTACT_EMAIL in GitHub Repository Variables to enable FormSubmit + reCAPTCHA automatically.`,
       'ok'
     );
   });
