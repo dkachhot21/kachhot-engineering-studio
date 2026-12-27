@@ -653,7 +653,7 @@ function initSampleVault() {
     grid.innerHTML = '';
     items.forEach((project) => {
       const card = document.createElement('article');
-      card.className = 'sample-card reveal';
+      card.className = 'sample-card sample-card--enter';
       card.innerHTML = `
         <div class="sample-card__media">
           <img

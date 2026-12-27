@@ -991,6 +991,23 @@
   border-color: var(--rule-ui);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes kes-card-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .sample-card--enter {
+    animation: kes-card-enter 280ms var(--ease-architect) both;
+  }
+}
+
 .sample-card__media {
   position: relative;
   overflow: hidden;

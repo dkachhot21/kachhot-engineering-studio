@@ -87,8 +87,20 @@ export const SITE_CONFIG = {
 - The enquiry form asks for only **5 fields**: **Name**, **Email**, **Company**, **Region**, and **Details for enquiry**.
 - Submitting sends to **email only**:
   - **Default (Zero Setup):** opens the visitor's email client (`mailto:`) pre-addressed with subject and formatted enquiry.
-  - **Optional Silent Delivery (Still Zero Backend):** paste a free [FormSubmit](https://formsubmit.co/) (`https://formsubmit.co/ajax/your@email.com`) or [Web3Forms](https://web3forms.com/) URL into `formEndpoint` in `assets/js/site-config.js`.
+  - **Recommended Silent Email Delivery (No Email App Popup):** paste a free [FormSubmit](https://formsubmit.co/) (`https://formsubmit.co/ajax/your@email.com`) or [Web3Forms](https://web3forms.com/) endpoint into `FORM_ENDPOINT` (see Repository Variables below).
+  - **True SMTP (Private Server-Side Credentials):** static GitHub Pages sites **cannot** open SMTP connections or hide passwords — **never** inject SMTP credentials from GitHub Secrets into client JS, because anyone opening DevTools/View Source can read them. For custom SMTP (`Gmail` / `Brevo` / `Resend` / `SMTP2GO`), deploy a tiny free serverless relay (e.g., Cloudflare Worker or Vercel Function) that stores your SMTP credentials privately and set `FORM_ENDPOINT` to that relay's HTTPS URL.
 - **WhatsApp** is handled separately via standalone **Chat on WhatsApp** redirect buttons (inside the direct contact card and docked bottom-right) opening `https://wa.me/<whatsappNumber>`.
+
+### Configuring Contact Info via GitHub Repository Variables (Recommended)
+To keep your real phone/email out of Git commits, set **Variables** (not Secrets, since these values are intentionally public on the website) under **Settings → Secrets and variables → Actions → Variables**. The deploy workflow automatically injects any set variable into `assets/js/site-config.js`:
+
+| Repository Variable | Maps To | Example |
+| :--- | :--- | :--- |
+| `CONTACT_EMAIL` | `email` | `hello@yourdomain.com` |
+| `WHATSAPP_NUMBER` | `whatsappNumber` | `919876543210` *(digits only)* |
+| `DISPLAY_PHONE` | `displayPhone` | `+91 98765 43210` |
+| `SITE_CITY` | `city` | `Rajasthan, India` |
+| `FORM_ENDPOINT` | `formEndpoint` | `https://formsubmit.co/ajax/hello@yourdomain.com` |
 
 > **Tip on Attachments:** Static sites cannot store binary CAD files directly. Visitors can paste a Google Drive / WeTransfer / Dropbox link in the enquiry details or attach PDFs/DWGs directly inside the opened email draft.
 
