@@ -481,29 +481,31 @@ main > :is(h1)[tabindex="-1"]:focus {
   color: var(--accent);
 }
 
-/* Default (Light rendered): show Moon icon ("Switch to dark theme") */
+/* Show the CURRENT active theme icon:
+   Light rendered -> Sun (.theme-toggle__current-light)
+   Dark rendered  -> Moon (.theme-toggle__current-dark) */
 .theme-toggle__to-light {
-  display: none;
-}
-
-.theme-toggle__to-dark {
   display: inline-flex;
 }
 
+.theme-toggle__to-dark {
+  display: none;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle__to-dark {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle__to-light {
     display: none;
   }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle__to-light {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle__to-dark {
     display: inline-flex;
   }
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle__to-dark {
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle__to-light {
   display: none;
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle__to-light {
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle__to-dark {
   display: inline-flex;
 }
 

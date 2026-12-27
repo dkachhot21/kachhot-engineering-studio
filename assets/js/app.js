@@ -247,18 +247,19 @@ function initScrollChoreography() {
 }
 
 /* --------------------------------------------------------------------------
-   4. Pinned Process Step Sync
+   4. Pinned Process Step Sync (clickable links + monotonic reading-line tracker)
    -------------------------------------------------------------------------- */
 function initProcessTracker() {
   const indexList = document.querySelector('#process-index');
   const sheetsContainer = document.querySelector('#process-steps');
+  const header = document.querySelector('#site-header');
   if (!indexList || !sheetsContainer) return;
 
   PROCESS_STEPS.forEach((step, idx) => {
     const li = document.createElement('li');
     li.className = `process-index__item${idx === 0 ? ' is-active' : ''}`;
     li.dataset.stepId = step.id;
-    li.innerHTML = `<span class="process-index__num">${step.num}</span>${step.title}`;
+    li.innerHTML = `<a class="process-index__link" href="#${step.id}"${idx === 0 ? ' aria-current="step"' : ''}><span class="process-index__num">${step.num}</span><span>${step.title}</span></a>`;
     indexList.append(li);
 
     const card = document.createElement('article');
@@ -277,21 +278,67 @@ function initProcessTracker() {
   });
 
   const indexItems = [...indexList.querySelectorAll('.process-index__item')];
+  const indexLinks = [...indexList.querySelectorAll('.process-index__link')];
   const sheetCards = [...sheetsContainer.querySelectorAll('.process-sheet')];
 
-  const io = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((e) => e.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-      if (visible.length === 0) return;
-      const activeId = visible[0].target.id;
-      indexItems.forEach((item) => item.classList.toggle('is-active', item.dataset.stepId === activeId));
-      sheetCards.forEach((card) => card.classList.toggle('is-active', card.id === activeId));
+  let activeId = PROCESS_STEPS[0]?.id;
+  let manualLockUntil = 0;
+
+  const setActiveStep = (id) => {
+    if (!id || id === activeId) return;
+    activeId = id;
+    indexItems.forEach((item, i) => {
+      const isMatch = item.dataset.stepId === id;
+      item.classList.toggle('is-active', isMatch);
+      if (isMatch) {
+        indexLinks[i].setAttribute('aria-current', 'step');
+      } else {
+        indexLinks[i].removeAttribute('aria-current');
+      }
+    });
+    sheetCards.forEach((card) => card.classList.toggle('is-active', card.id === id));
+  };
+
+  // Immediate crisp feedback when clicking/tapping any side title
+  indexLinks.forEach((link, idx) => {
+    link.addEventListener('click', () => {
+      manualLockUntil = Date.now() + 700;
+      setActiveStep(PROCESS_STEPS[idx].id);
+    });
+  });
+
+  // Deterministic reading-line calculation: never jumps backward/forward erratically
+  const updateFromScroll = () => {
+    if (Date.now() < manualLockUntil) return;
+    const headerH = header ? header.getBoundingClientRect().height : 64;
+    const readingLine = headerH + Math.min(window.innerHeight * 0.28, 220);
+
+    let chosenId = sheetCards[0].id;
+    for (const card of sheetCards) {
+      if (card.getBoundingClientRect().top <= readingLine) {
+        chosenId = card.id;
+      } else {
+        break;
+      }
+    }
+    setActiveStep(chosenId);
+  };
+
+  let raf = null;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!raf) {
+        raf = requestAnimationFrame(() => {
+          raf = null;
+          updateFromScroll();
+        });
+      }
     },
-    { threshold: [0.35, 0.65], rootMargin: '-18% 0px -30% 0px' }
+    { passive: true }
   );
-  sheetCards.forEach((card) => io.observe(card));
+  window.addEventListener('resize', updateFromScroll, { passive: true });
+  updateFromScroll();
 }
 
 /* --------------------------------------------------------------------------
