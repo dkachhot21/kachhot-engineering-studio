@@ -169,13 +169,9 @@ function initScrollChoreography() {
   window.addEventListener('resize', updateHeaderState, { passive: true });
   updateHeaderState();
 
-  // Scroll entry reveals fallback (only when view() timeline unsupported)
+  // Gentle reveal observer (when JS runs & motion allowed, reveals stay subtle and fast)
   const reveals = document.querySelectorAll('.reveal');
-  if (
-    reveals.length > 0 &&
-    !CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
-    !prefersReducedMotion()
-  ) {
+  if (reveals.length > 0 && !prefersReducedMotion()) {
     document.documentElement.classList.add('js-reveal-ready');
     const io = new IntersectionObserver(
       (entries, observer) => {
@@ -186,19 +182,18 @@ function initScrollChoreography() {
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
     );
     reveals.forEach((el) => io.observe(el));
   }
 
-  // Chapter rail & primary nav state sync (scrollsnapchanging + scrollsnapchange + fallback)
+  // Fluid passive chapter-rail & primary-nav sync (no scroll snapping)
   const sections = [...document.querySelectorAll('[data-snap-section]')];
   const railLinks = [...document.querySelectorAll('.chapter-rail__link')];
   const navLinks = [...document.querySelectorAll('.primary-nav__link')];
 
   const setActiveSection = (id) => {
     railLinks.forEach((link) => {
-      link.classList.remove('is-pending');
       if (link.getAttribute('href') === `#${id}`) {
         link.setAttribute('aria-current', 'location');
       } else {
@@ -214,19 +209,12 @@ function initScrollChoreography() {
     });
   };
 
-  const setPendingSection = (id) => {
-    railLinks.forEach((link) => {
-      link.classList.toggle('is-pending', link.getAttribute('href') === `#${id}`);
-    });
-  };
-
   const findClosestSectionId = () => {
-    const headerOffset = header ? header.getBoundingClientRect().height + 24 : 84;
+    const headerOffset = header ? header.getBoundingClientRect().height + 36 : 96;
     let bestId = sections[0]?.id || 'hero';
     let bestDist = Infinity;
     for (const sec of sections) {
-      const rect = sec.getBoundingClientRect();
-      const dist = Math.abs(rect.top - headerOffset);
+      const dist = Math.abs(sec.getBoundingClientRect().top - headerOffset);
       if (dist < bestDist) {
         bestDist = dist;
         bestId = sec.id;
@@ -235,47 +223,20 @@ function initScrollChoreography() {
     return bestId;
   };
 
-  // Prefer native Scroll Snap Events when supported (Chrome/Edge 129+)
-  if ('onscrollsnapchange' in HTMLElement.prototype) {
-    document.addEventListener('scrollsnapchanging', (event) => {
-      const target = event.snapTargetBlock;
-      if (target?.id) setPendingSection(target.id);
-    });
-    document.addEventListener('scrollsnapchange', (event) => {
-      const target = event.snapTargetBlock;
-      if (target?.id) setActiveSection(target.id);
-    });
-  } else {
-    // Fallback: passive scroll + rAF geometric tracking + scrollend / debounce
-    let rafId = null;
-    let settleTimer = null;
-
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (!rafId) {
-          rafId = requestAnimationFrame(() => {
-            rafId = null;
-            setPendingSection(findClosestSectionId());
-          });
-        }
-        clearTimeout(settleTimer);
-        settleTimer = setTimeout(() => {
+  let navRaf = null;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!navRaf) {
+        navRaf = requestAnimationFrame(() => {
+          navRaf = null;
           setActiveSection(findClosestSectionId());
-        }, 120);
-      },
-      { passive: true }
-    );
+        });
+      }
+    },
+    { passive: true }
+  );
 
-    if ('onscrollend' in window) {
-      window.addEventListener('scrollend', () => {
-        clearTimeout(settleTimer);
-        setActiveSection(findClosestSectionId());
-      });
-    }
-  }
-
-  // Initial sync for restored scroll positions or deep-linked hashes
   const syncInitial = () => setActiveSection(findClosestSectionId());
   window.addEventListener('hashchange', () => setTimeout(syncInitial, 60));
   if (document.readyState === 'complete') {
@@ -499,33 +460,27 @@ function initServices() {
 }
 
 /* --------------------------------------------------------------------------
-   7. Comparison Curtain Slider (Blueprint ↔ 3D Steel Connection)
+   7. Interactive Comparison Curtain (direct drag/click/keys, no slider chrome)
    -------------------------------------------------------------------------- */
 function initCurtainSlider() {
   const viewer = document.querySelector('#curtain-viewer');
-  const range = document.querySelector('#curtain-range');
-  const readout = document.querySelector('#curtain-readout');
-  if (!viewer || !range) return;
+  if (!viewer) return;
+
+  let currentPct = 50;
 
   const setPosition = (val) => {
-    const pct = Math.max(5, Math.min(95, Number(val)));
+    const pct = Math.max(5, Math.min(95, Math.round(Number(val))));
+    currentPct = pct;
     viewer.style.setProperty('--pos', `${pct}%`);
-    range.style.setProperty('--progress', `${pct}%`);
-    range.setAttribute('aria-valuenow', String(Math.round(pct)));
-    range.setAttribute('aria-valuetext', `${Math.round(pct)}% fabrication drawing, ${Math.round(100 - pct)}% built steel`);
-    if (readout) readout.textContent = `${Math.round(pct)}% drawing`;
+    viewer.setAttribute('aria-valuenow', String(pct));
+    viewer.setAttribute('aria-valuetext', `${pct}% fabrication drawing, ${100 - pct}% built steel`);
   };
 
-  range.addEventListener('input', (e) => setPosition(e.target.value));
-
-  // Direct pointer drag over the image frame (touch-action: pan-y preserves vertical scroll!)
   let dragging = false;
   const updateFromPointer = (clientX) => {
     const rect = viewer.getBoundingClientRect();
-    const pct = ((clientX - rect.left) / rect.width) * 100;
-    const clamped = Math.max(5, Math.min(95, Math.round(pct)));
-    range.value = String(clamped);
-    setPosition(clamped);
+    if (!rect.width) return;
+    setPosition(((clientX - rect.left) / rect.width) * 100);
   };
 
   viewer.addEventListener('pointerdown', (e) => {
@@ -545,7 +500,24 @@ function initCurtainSlider() {
     dragging = false;
   });
 
-  setPosition(range.value);
+  // Keyboard accessibility for the slider role
+  viewer.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      setPosition(currentPct - 5);
+    } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      setPosition(currentPct + 5);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      setPosition(5);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      setPosition(95);
+    }
+  });
+
+  setPosition(50);
 }
 
 /* --------------------------------------------------------------------------
@@ -731,7 +703,7 @@ function initThemeToggle() {
     const stored = getStored();
     metaScheme.content = stored ?? 'light dark';
     if (metaThemeColor) {
-      metaThemeColor.content = getRenderedScheme() === 'dark' ? '#0e1014' : '#181b20';
+      metaThemeColor.content = getRenderedScheme() === 'dark' ? '#0e1116' : '#f3efe7';
     }
   };
 

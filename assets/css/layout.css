@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Layout, Textures, Cross-Device Scroll Capture & Accessibility Foundations
+   Layout, Textures, Fluid Scrolling & Accessibility Foundations
    ========================================================================== */
 
 *,
@@ -10,16 +10,14 @@
 
 html {
   font-size: 100%;
-  background-color: var(--slate);
+  background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
   line-height: 1.55;
   text-align: start;
   -webkit-text-size-adjust: 100%;
 
-  /* Cross-device, cross-input scroll capture on the root scroller.
-     'proximity' never traps tall content, trackpad inertia, or keyboard paging. */
-  scroll-snap-type: y proximity;
+  /* Pure fluid native scrolling (no magnetic scroll-snap) */
   scroll-padding-top: var(--header-height-compact);
   overflow-x: clip;
   accent-color: var(--brand-color);
@@ -130,19 +128,9 @@ textarea {
   outline-offset: 3px;
 }
 
-.surface-slate :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
-  outline-color: var(--accent-on-dark);
-}
-
-/* Programmatically focused section targets shouldn't flash a thick ring */
 [data-snap-section] > :is(h1, h2)[tabindex="-1"]:focus,
 main > :is(h1)[tabindex="-1"]:focus {
   outline: none;
-}
-
-[data-snap-section] > :is(h1, h2)[tabindex="-1"]:focus-visible {
-  outline: 2px dashed var(--accent);
-  outline-offset: 6px;
 }
 
 /* Canonical visually-hidden utility (keeps element in accessibility tree) */
@@ -164,16 +152,16 @@ main > :is(h1)[tabindex="-1"]:focus {
   inset-inline-start: 0.75rem;
   z-index: 200;
   padding: 0.75rem 1.25rem;
-  background-color: var(--slate);
-  color: var(--ink-inverse);
-  border: 2px solid var(--accent-on-dark);
+  background-color: var(--band-contrast);
+  color: var(--band-contrast-ink);
+  border: 2px solid var(--accent);
   border-radius: var(--radius-xs);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   text-decoration: none;
 }
 
-/* Textured Surface Helpers */
+/* Textured Surface Helpers (both light & dark modes) */
 .surface-paper {
   position: relative;
   isolation: isolate;
@@ -197,16 +185,17 @@ main > :is(h1)[tabindex="-1"]:focus {
   color: var(--ink);
 }
 
+/* Adaptive Contrast Band: Warm stone-paper in Light Mode, Cast Matte Slate in Dark Mode */
 .surface-slate {
   position: relative;
   isolation: isolate;
-  background-color: var(--slate);
+  background-color: var(--band-contrast);
   background-image:
-    var(--tex-slate-grain),
-    radial-gradient(ellipse 70% 55% at 85% 22%, rgba(180, 79, 62, 0.14), transparent 65%),
-    radial-gradient(ellipse 65% 50% at 10% 85%, rgba(65, 75, 92, 0.22), transparent 65%);
-  background-blend-mode: normal, normal, normal;
-  color: var(--ink-inverse);
+    var(--tex-active-contrast),
+    radial-gradient(ellipse 72% 55% at 85% 22%, var(--contrast-glow-a), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 10% 85%, var(--contrast-glow-b), transparent 65%);
+  background-blend-mode: var(--paper-blend), normal, normal;
+  color: var(--band-contrast-ink);
 }
 
 /* Container & Section Band Cadence */
@@ -218,13 +207,12 @@ main > :is(h1)[tabindex="-1"]:focus {
 .band {
   padding-block: var(--section-pad-y);
   overflow-x: clip;
-  scroll-snap-align: start;
   scroll-margin-top: var(--header-height-compact);
   border-block-end: 1px solid var(--rule-soft);
 }
 
 .surface-slate.band {
-  border-block-end-color: var(--rule-dark);
+  border-block-end-color: var(--band-contrast-rule);
 }
 
 /* Performance: defer heavy below-the-fold sections (never applied to hero) */
@@ -245,10 +233,6 @@ main > :is(h1)[tabindex="-1"]:focus {
   color: var(--accent);
   font-weight: 500;
   margin-block-end: 0.9rem;
-}
-
-.surface-slate .eyebrow {
-  color: var(--accent-on-dark);
 }
 
 .eyebrow::before {
@@ -273,7 +257,7 @@ main > :is(h1)[tabindex="-1"]:focus {
 }
 
 .surface-slate .section-lead {
-  color: var(--ink-inverse-muted);
+  color: var(--band-contrast-muted);
 }
 
 /* Top Datum Scroll Progress Bar */
@@ -290,7 +274,7 @@ main > :is(h1)[tabindex="-1"]:focus {
 .scroll-progress__bar {
   block-size: 100%;
   inline-size: 100%;
-  background: linear-gradient(90deg var(--in-oklab), var(--accent), var(--accent-on-dark));
+  background: var(--accent);
   transform-origin: 0 50%;
   transform: scaleX(0);
 }
@@ -313,18 +297,21 @@ main > :is(h1)[tabindex="-1"]:focus {
   }
 }
 
-/* Shrinking Sticky Header */
+/* Shrinking Sticky Header (fully responsive down to 320px) */
 .site-header {
   position: sticky;
   inset-block-start: 0;
   z-index: 120;
+  inline-size: 100%;
+  max-inline-size: 100%;
   min-block-size: var(--header-height-initial);
   display: flex;
   align-items: center;
-  background-color: color-mix(in oklab, var(--slate) 92%, transparent);
+  overflow-x: clip;
+  background-color: var(--header-bg);
   backdrop-filter: blur(12px);
-  border-block-end: 1px solid rgba(243, 239, 231, 0.1);
-  color: var(--ink-inverse);
+  border-block-end: 1px solid var(--header-rule);
+  color: var(--header-ink);
   transition: background-color var(--dur-med) var(--ease-architect),
     border-color var(--dur-med) var(--ease-architect),
     box-shadow var(--dur-med) var(--ease-architect);
@@ -332,31 +319,26 @@ main > :is(h1)[tabindex="-1"]:focus {
 
 .site-header.is-compact {
   min-block-size: var(--header-height-compact);
-  background-color: color-mix(in oklab, var(--slate-deep) 96%, transparent);
-  border-block-end-color: rgba(243, 239, 231, 0.16);
-  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.65);
+  background-color: var(--header-bg-compact);
+  box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.28);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
     @keyframes kes-shrink-header {
       from {
-        min-block-size: 5.25rem;
-        background-color: rgba(24, 27, 32, 0.88);
-        border-block-end-color: rgba(243, 239, 231, 0.09);
+        min-block-size: 5rem;
       }
       to {
         min-block-size: 3.85rem;
-        background-color: rgba(17, 19, 23, 0.96);
-        border-block-end-color: rgba(243, 239, 231, 0.18);
-        box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.65);
+        box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.28);
       }
     }
 
     .site-header {
       animation: kes-shrink-header auto linear both;
       animation-timeline: scroll(block root);
-      animation-range: 0px 120px;
+      animation-range: 0px 140px;
     }
   }
 }
@@ -365,8 +347,9 @@ main > :is(h1)[tabindex="-1"]:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
   inline-size: min(100% - (var(--gutter) * 2), var(--container-max));
+  max-inline-size: 100%;
   margin-inline: auto;
   padding-block: 0.4rem;
 }
@@ -374,55 +357,63 @@ main > :is(h1)[tabindex="-1"]:focus {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
+  min-inline-size: 0;
+  flex: 1 1 auto;
   text-decoration: none;
-  color: var(--ink-inverse);
-  flex-shrink: 0;
+  color: var(--header-ink);
 }
 
 .brand__mark {
   display: grid;
   place-items: center;
-  inline-size: 2.35rem;
-  block-size: 2.35rem;
-  border: 1px solid var(--accent-on-dark);
-  background-color: var(--slate-elevated);
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 1px solid var(--accent);
+  background-color: var(--raw-slate);
   border-radius: var(--radius-xs);
-  color: var(--ink-inverse);
+  color: #f3efe7;
   flex-shrink: 0;
 }
 
 .brand__text {
   display: flex;
   flex-direction: column;
-  line-height: 1.1;
+  min-inline-size: 0;
+  line-height: 1.15;
 }
 
 .brand__name {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 0.98rem;
+  font-size: clamp(0.88rem, 0.82rem + 0.25vw, 0.98rem);
   letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .brand__sub {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-inverse-muted);
+  color: var(--header-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .primary-nav {
   display: flex;
   align-items: center;
-  gap: clamp(0.9rem, 2vw, 1.75rem);
+  flex-shrink: 0;
 }
 
 .primary-nav__list {
   display: flex;
   align-items: center;
-  gap: clamp(0.85rem, 1.8vw, 1.65rem);
+  gap: clamp(0.85rem, 1.8vw, 1.55rem);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -435,7 +426,7 @@ main > :is(h1)[tabindex="-1"]:focus {
   min-block-size: 2.5rem;
   font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--ink-inverse-muted);
+  color: var(--header-muted);
   text-decoration: none;
   transition: color var(--dur-fast) var(--ease-snappy);
 }
@@ -446,7 +437,7 @@ main > :is(h1)[tabindex="-1"]:focus {
   inset-inline: 0;
   inset-block-end: 0.35rem;
   block-size: 2px;
-  background-color: var(--accent-on-dark);
+  background-color: var(--accent);
   transform: scaleX(0);
   transform-origin: 0 50%;
   transition: transform var(--dur-fast) var(--ease-architect);
@@ -454,7 +445,7 @@ main > :is(h1)[tabindex="-1"]:focus {
 
 .primary-nav__link:hover,
 .primary-nav__link[aria-current="location"] {
-  color: var(--ink-inverse);
+  color: var(--header-ink);
 }
 
 .primary-nav__link:hover::after,
@@ -465,30 +456,32 @@ main > :is(h1)[tabindex="-1"]:focus {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
+  flex-shrink: 0;
 }
 
 .theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-inline-size: 2.55rem;
-  min-block-size: 2.55rem;
+  min-inline-size: 2.5rem;
+  min-block-size: 2.5rem;
   padding: 0.45rem;
-  border: 1px solid rgba(243, 239, 231, 0.28);
+  border: 1px solid var(--header-btn-border);
   border-radius: var(--radius-xs);
-  background: var(--slate-elevated);
-  color: var(--ink-inverse);
+  background: var(--header-btn-bg);
+  color: var(--header-ink);
   cursor: pointer;
-  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+  flex-shrink: 0;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 
 .theme-toggle:hover {
-  border-color: var(--accent-on-dark);
-  color: var(--accent-on-dark);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
-/* Default (Light rendered): offer Dark icon/action */
+/* Default (Light rendered): show Moon icon ("Switch to dark theme") */
 .theme-toggle__to-light {
   display: none;
 }
@@ -497,7 +490,6 @@ main > :is(h1)[tabindex="-1"]:focus {
   display: inline-flex;
 }
 
-/* Dark rendered (via OS preference without light override, OR explicit dark meta) */
 @media (prefers-color-scheme: dark) {
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle__to-dark {
     display: none;
@@ -519,17 +511,18 @@ main > :is(h1)[tabindex="-1"]:focus {
   display: none;
   align-items: center;
   justify-content: center;
-  min-inline-size: 2.75rem;
-  min-block-size: 2.75rem;
+  min-inline-size: 2.5rem;
+  min-block-size: 2.5rem;
   padding: 0.45rem;
-  border: 1px solid rgba(243, 239, 231, 0.25);
+  border: 1px solid var(--header-btn-border);
   border-radius: var(--radius-xs);
-  background: var(--slate-elevated);
-  color: var(--ink-inverse);
+  background: var(--header-btn-bg);
+  color: var(--header-ink);
   cursor: pointer;
+  flex-shrink: 0;
 }
 
-/* Desktop Right-Edge Chapter Rail (scroll-snap state sync target) */
+/* Desktop Right-Edge Chapter Rail */
 .chapter-rail {
   position: fixed;
   inset-inline-end: clamp(0.65rem, 1.4vw, 1.35rem);
@@ -552,9 +545,9 @@ main > :is(h1)[tabindex="-1"]:focus {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  background: color-mix(in oklab, var(--slate) 62%, transparent);
+  background: var(--rail-bg);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(243, 239, 231, 0.14);
+  border: 1px solid var(--rail-border);
   border-radius: 999px;
 }
 
@@ -566,7 +559,7 @@ main > :is(h1)[tabindex="-1"]:focus {
   block-size: 1.75rem;
   border-radius: 999px;
   text-decoration: none;
-  color: var(--ink-inverse-muted);
+  color: var(--ink-muted);
   transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 
@@ -574,24 +567,24 @@ main > :is(h1)[tabindex="-1"]:focus {
   inline-size: 0.42rem;
   block-size: 0.42rem;
   border-radius: 999px;
-  background-color: rgba(243, 239, 231, 0.45);
+  background-color: var(--rail-dot);
   transition: transform var(--dur-fast) var(--ease-architect),
     background-color var(--dur-fast) ease;
 }
 
 .chapter-rail__link:hover .chapter-rail__dot,
 .chapter-rail__link.is-pending .chapter-rail__dot {
-  transform: scale(1.45);
-  background-color: var(--ink-inverse);
+  transform: scale(1.4);
+  background-color: var(--ink);
 }
 
 .chapter-rail__link[aria-current="location"] {
-  background-color: color-mix(in oklab, var(--accent) 28%, transparent);
+  background-color: color-mix(in oklab, var(--accent) 20%, transparent);
 }
 
 .chapter-rail__link[aria-current="location"] .chapter-rail__dot {
-  transform: scale(1.65);
-  background-color: var(--accent-on-dark);
+  transform: scale(1.6);
+  background-color: var(--accent);
 }
 
 .chapter-rail__tooltip {
@@ -600,9 +593,10 @@ main > :is(h1)[tabindex="-1"]:focus {
   white-space: nowrap;
   padding: 0.28rem 0.6rem;
   border-radius: var(--radius-xs);
-  background-color: var(--slate);
-  color: var(--ink-inverse);
-  border: 1px solid var(--rule-dark);
+  background-color: var(--paper-elevated);
+  color: var(--ink);
+  border: 1px solid var(--rule-soft);
+  box-shadow: var(--shadow-sheet);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.04em;
@@ -618,32 +612,12 @@ main > :is(h1)[tabindex="-1"]:focus {
   transform: translateX(0);
 }
 
-/* Scroll Entry Reveal (MWG view() timeline + IO fallback) */
+/* Gentle Fluid Entrance Reveals (subtle, never lags behind fast scrolling) */
 @media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes kes-sheet-enter {
-      from {
-        opacity: 0.01;
-        transform: translateY(22px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .reveal {
-      animation: kes-sheet-enter auto var(--ease-architect) both;
-      animation-timeline: view();
-      animation-range: entry 4% entry 34%;
-    }
-  }
-
-  /* Fallback classes used only when CSS view() timeline is unsupported */
   .js-reveal-ready .reveal {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 520ms var(--ease-architect), transform 520ms var(--ease-architect);
+    transform: translateY(14px);
+    transition: opacity 420ms var(--ease-architect), transform 420ms var(--ease-architect);
   }
 
   .js-reveal-ready .reveal.is-in-view {
@@ -652,8 +626,8 @@ main > :is(h1)[tabindex="-1"]:focus {
   }
 }
 
-/* Responsive Navigation Breakpoint */
-@media (max-width: 920px) {
+/* Responsive Navigation Breakpoints */
+@media (max-width: 960px) {
   .primary-nav,
   .header-actions .btn--header {
     display: none;
@@ -661,6 +635,12 @@ main > :is(h1)[tabindex="-1"]:focus {
 
   .menu-toggle {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand__sub {
+    display: none;
   }
 }
 

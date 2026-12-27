@@ -139,7 +139,7 @@
       </div>
     </header>
 
-    <!-- Desktop Right-Edge Chapter Rail (scroll-snap synced) -->
+    <!-- Desktop Right-Edge Chapter Rail (fluid scroll synced) -->
     <nav class="chapter-rail" aria-label="Page sections">
       <ul class="chapter-rail__list">
         <li>
@@ -309,7 +309,7 @@
             >
             <figcaption>
               <span>Kachhot Engineering Studio</span>
-              <span data-contact-city>Gujarat, India</span>
+              <span data-contact-city>Rajasthan, India</span>
             </figcaption>
           </figure>
 
@@ -406,56 +406,54 @@
             </p>
           </div>
 
-          <!-- Comparison Curtain Slider (touch-action: pan-y preserves page scrolling) -->
+          <!-- Interactive Comparison Curtain (drag/click/keyboard directly on image; touch-action: pan-y keeps vertical scrolling fluid) -->
           <div class="curtain-section reveal">
             <div class="curtain-copy">
               <h3>Model-to-Sheet Accuracy</h3>
               <p style="color: var(--ink-muted);">
                 Clean orthographic geometry, unambiguous bolt gauge lines, and verified weld access
                 translate straight from Tekla/SDS/2 models onto shop floor sheets and CNC beamlines.
+                Drag directly across the plate to compare.
               </p>
-              <div class="curtain-controls">
-                <label class="curtain-controls__label" for="curtain-range">
-                  <span>Reveal Fabrication Drawing</span>
-                  <span id="curtain-readout">50% drawing</span>
-                </label>
-                <input
-                  type="range"
-                  id="curtain-range"
-                  class="curtain-range"
-                  min="5"
-                  max="95"
-                  value="50"
-                  aria-label="Compare fabrication linework drawing and 3D bolted steel connection"
-                >
-              </div>
             </div>
 
-            <div class="curtain-viewer tick-box" id="curtain-viewer">
-              <img
-                class="curtain-viewer__base"
-                src="assets/images/hero-steel-frame.jpg"
-                alt="Completed matte dark steel gusset-plate moment connection with heavy hex bolts"
-                width="1152"
-                height="864"
-                loading="lazy"
+            <div class="curtain-frame tick-box">
+              <div
+                class="curtain-viewer"
+                id="curtain-viewer"
+                role="slider"
+                tabindex="0"
+                aria-label="Compare fabrication linework drawing and built steel connection"
+                aria-valuemin="5"
+                aria-valuemax="95"
+                aria-valuenow="50"
+                aria-valuetext="50% fabrication drawing, 50% built steel"
               >
-              <img
-                class="curtain-viewer__overlay"
-                src="assets/images/blueprint-steel-detail.jpg"
-                alt="Orthographic technical steel fabrication drawing on warm cotton vellum paper"
-                width="1152"
-                height="864"
-                loading="lazy"
-              >
-              <div class="curtain-viewer__divider" aria-hidden="true"></div>
-              <div class="curtain-viewer__knob" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                  <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
-                </svg>
+                <img
+                  class="curtain-viewer__base"
+                  src="assets/images/hero-steel-frame.jpg"
+                  alt="Completed matte dark steel gusset-plate moment connection with heavy hex bolts"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                >
+                <img
+                  class="curtain-viewer__overlay"
+                  src="assets/images/blueprint-steel-detail.jpg"
+                  alt="Orthographic technical steel fabrication drawing on warm cotton vellum paper"
+                  width="1152"
+                  height="864"
+                  loading="lazy"
+                >
+                <div class="curtain-viewer__divider" aria-hidden="true"></div>
+                <div class="curtain-viewer__knob" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M9 6l-5 6 5 6M15 6l5 6-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="square"></path>
+                  </svg>
+                </div>
+                <span class="curtain-viewer__tag curtain-viewer__tag--left" aria-hidden="true">Shop Drawing</span>
+                <span class="curtain-viewer__tag curtain-viewer__tag--right" aria-hidden="true">Built Steel</span>
               </div>
-              <span class="curtain-viewer__tag curtain-viewer__tag--left" aria-hidden="true">Shop Drawing</span>
-              <span class="curtain-viewer__tag curtain-viewer__tag--right" aria-hidden="true">Built Steel</span>
             </div>
           </div>
 
@@ -584,7 +582,7 @@
               </div>
               <div class="rfq-direct__row">
                 <span class="rfq-direct__label">Studio Location</span>
-                <span class="rfq-direct__value" data-contact-city>Gujarat, India</span>
+                <span class="rfq-direct__value" data-contact-city>Rajasthan, India</span>
               </div>
               <a
                 class="btn btn--whatsapp"
@@ -762,7 +760,7 @@
             <ul class="footer-links">
               <li><a data-contact-email href="mailto:hello@kachhotengineering.example">hello@kachhotengineering.example</a></li>
               <li><a data-whatsapp-direct href="#rfq" target="_blank" rel="noopener noreferrer">WhatsApp Direct</a></li>
-              <li style="color: var(--ink-inverse-muted); font-size: var(--text-sm);" data-contact-city>Gujarat, India</li>
+              <li style="color: var(--ink-inverse-muted); font-size: var(--text-sm);" data-contact-city>Rajasthan, India</li>
             </ul>
           </div>
         </div>

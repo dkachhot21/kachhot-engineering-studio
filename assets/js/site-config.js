@@ -9,7 +9,7 @@ export const SITE_CONFIG = {
   foundedYear: 2022, // Dynamically calculates years of experience (e.g. 4+ Years)
   principalName: 'Principal Structural Engineer',
   teamSummary: 'Principal-led with a dedicated small production team',
-  city: 'Gujarat, India',
+  city: 'Rajasthan, India',
   timezoneLabel: 'IST (UTC+5:30)',
 
   // Contact — replace with your real details before launch
