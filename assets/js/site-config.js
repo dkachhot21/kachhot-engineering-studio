@@ -14,14 +14,15 @@ export const SITE_CONFIG = {
 
   // Contact — replace with your real details before launch
   // whatsappNumber: digits only, include country code (no +, spaces, or dashes)
-  whatsappNumber: '919000000000',
-  displayPhone: '+91 90000 00000 (placeholder)',
-  email: 'dkachhot12@gmail.com',
+  whatsappNumber: '917891937135',
+  displayPhone: '+91 78919 37135',
+  email: 'skachhot789@gmail.com',
 
   // FormSubmit free email endpoint (reCAPTCHA enabled by default).
-  // Uses the hashed FormSubmit alias so the form action doesn't expose the raw email.
+  // Left blank so app.js automatically submits to https://formsubmit.co/<email>.
+  // After confirming FormSubmit's activation email, optionally paste the hashed alias URL here.
   useFormSubmit: true,
-  formEndpoint: 'https://formsubmit.co/a1622f6d78ac51264ab6d912703b612c',
+  formEndpoint: '',
 
   responseSla: 'Reply & fixed quote within 24 business hours',
   availability: 'Accepting Q1 / Q2 fabrication packages',

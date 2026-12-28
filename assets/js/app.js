@@ -120,9 +120,13 @@ function initScrollChoreography() {
     if (!CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)')) {
       header.classList.toggle('is-compact', isCompact);
     }
-    const h = Math.round(header.getBoundingClientRect().height);
-    if (h > 0) {
-      document.documentElement.style.scrollPaddingTop = `${h}px`;
+    if (window.scrollY >= 140) {
+      const h = Math.floor(header.getBoundingClientRect().height);
+      if (h > 0) {
+        document.documentElement.style.scrollPaddingTop = `${h}px`;
+      }
+    } else {
+      document.documentElement.style.scrollPaddingTop = '';
     }
   };
   window.addEventListener('scroll', updateHeaderState, { passive: true });
@@ -335,13 +339,9 @@ function initRegions() {
           <dt>Units</dt>
           <dd>${r.units}</dd>
         </div>
-        <div class="meta-pair">
+        <div class="meta-pair meta-pair--wide">
           <dt>Key Outputs</dt>
           <dd>${r.deliverables}</dd>
-        </div>
-        <div class="meta-pair">
-          <dt>IST Overlap</dt>
-          <dd>${r.overlap}</dd>
         </div>
       </dl>
       <div>

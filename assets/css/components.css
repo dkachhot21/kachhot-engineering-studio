@@ -91,19 +91,16 @@
    2. Hero Section (Static Editorial Split — zero auto-playing carousels)
    -------------------------------------------------------------------------- */
 .hero {
-  min-block-size: calc(100svh - var(--header-height-initial));
   display: flex;
   align-items: center;
-  padding-block: clamp(3rem, 6vw, 5.5rem);
-  
-  scroll-margin-top: var(--header-height-initial);
+  padding-block: clamp(2rem, 3.5vw, 3.25rem);
   border-block-end: 1px solid var(--band-contrast-rule);
 }
 
 .hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(2.25rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
   align-items: center;
 }
 
@@ -111,7 +108,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.35rem;
+  gap: 1.1rem;
 }
 
 .hero__kicker {
@@ -150,10 +147,10 @@
 .hero__specs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 1rem;
   inline-size: 100%;
-  margin-block-start: 1.5rem;
-  padding-block-start: 1.5rem;
+  margin-block-start: 0.75rem;
+  padding-block-start: 1.15rem;
   border-block-start: 1px solid var(--band-contrast-rule);
 }
 
@@ -223,7 +220,7 @@
   align-items: center;
   gap: 0.75rem;
   flex-wrap: wrap;
-  padding: 0.75rem 1rem;
+  padding: 0.6rem 0.9rem;
   background-color: var(--band-contrast-elevated);
   border-block-start: 1px solid var(--band-contrast-rule);
   font-family: var(--font-mono);
@@ -298,13 +295,13 @@
 .regions-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: clamp(2rem, 4vw, 3.5rem);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
   align-items: start;
 }
 
 .region-tabs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 0.75rem;
 }
 
@@ -381,6 +378,10 @@
   gap: 0.25rem;
 }
 
+.meta-pair--wide {
+  grid-column: 1 / -1;
+}
+
 .meta-pair dt {
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -397,8 +398,8 @@
 }
 
 .software-strip {
-  margin-block-start: clamp(2.5rem, 5vw, 3.75rem);
-  padding-block-start: 1.75rem;
+  margin-block-start: clamp(1.75rem, 3vw, 2.25rem);
+  padding-block-start: 1.25rem;
   border-block-start: 1px solid var(--rule-soft);
   display: flex;
   flex-wrap: wrap;
@@ -452,17 +453,18 @@
    -------------------------------------------------------------------------- */
 .studio-split {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: clamp(2.25rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
   align-items: center;
 }
 
 .studio-photo {
   background-color: var(--paper-elevated);
-  padding: 0.75rem;
+  padding: 0;
   border: 1px solid var(--rule-soft);
   border-radius: var(--radius-xs);
   box-shadow: var(--shadow-sheet);
+  overflow: hidden;
 }
 
 .studio-photo img {
@@ -472,7 +474,9 @@
 }
 
 .studio-photo figcaption {
-  margin-block-start: 0.65rem;
+  margin-block-start: 0;
+  padding: 0.6rem 0.9rem;
+  border-block-start: 1px solid var(--rule-soft);
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
@@ -482,7 +486,7 @@
 
 .pillars-list {
   list-style: none;
-  margin: 1.75rem 0 0;
+  margin: 1.25rem 0 0;
   padding: 0;
   display: grid;
   gap: 0;
@@ -493,7 +497,7 @@
   display: grid;
   grid-template-columns: 2.75rem minmax(0, 1fr);
   gap: 0.75rem;
-  padding-block: 1.15rem;
+  padding-block: 0.9rem;
   border-block-end: 1px solid var(--rule-soft);
 }
 
@@ -529,7 +533,7 @@
 .services-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(2rem, 4.5vw, 4rem);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
   align-items: start;
 }
 
@@ -680,7 +684,7 @@
 .process-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
   align-items: start;
 }
 
@@ -753,7 +757,7 @@
   box-shadow: var(--shadow-sheet);
   display: grid;
   gap: 0.9rem;
-  scroll-margin-top: calc(var(--header-height-compact) + 1.5rem);
+  scroll-margin-top: 1.5rem;
   transition: border-color var(--dur-med) ease, box-shadow var(--dur-med) ease;
 }
 
@@ -813,10 +817,10 @@
    -------------------------------------------------------------------------- */
 .curtain-section {
   display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-  gap: clamp(2rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
   align-items: center;
-  margin-block-end: clamp(3.5rem, 6vw, 5rem);
+  margin-block-end: clamp(2rem, 3.5vw, 2.75rem);
 }
 
 .curtain-copy {
@@ -923,9 +927,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem 1.5rem;
-  margin-block-end: 2rem;
-  padding-block-end: 1.25rem;
+  gap: 0.75rem 1.25rem;
+  margin-block-end: 1.25rem;
+  padding-block-end: 0.9rem;
   border-block-end: 1px solid var(--rule-soft);
 }
 
@@ -968,8 +972,8 @@
 
 .sample-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.25rem, 2.8vw, 2rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.4vw, 1.75rem);
 }
 
 .sample-card {
@@ -1040,10 +1044,10 @@
 }
 
 .sample-card__body {
-  padding: 1.4rem 1.5rem 1.5rem;
+  padding: 1.1rem 1.25rem 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.65rem;
   flex: 1;
 }
 
@@ -1070,7 +1074,7 @@
   margin-block-start: 0.5rem;
 }
 
-@media (max-width: 780px) {
+@media (max-width: 960px) {
   .sample-grid {
     grid-template-columns: 1fr;
   }
@@ -1083,7 +1087,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
-  margin-block-end: clamp(2.5rem, 5vw, 3.75rem);
+  margin-block-end: clamp(1.75rem, 3vw, 2.5rem);
 }
 
 .engagement-item {
@@ -1189,7 +1193,7 @@
 .rfq-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-  gap: clamp(2rem, 5vw, 4.25rem);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
   align-items: start;
 }
 
@@ -1641,7 +1645,7 @@ dialog[open] {
    12. Footer & Non-Intrusive WhatsApp Dock
    -------------------------------------------------------------------------- */
 .site-footer {
-  padding-block: clamp(3rem, 5vw, 4.5rem) clamp(5rem, 6vw, 3.5rem);
+  padding-block: clamp(2.25rem, 3.5vw, 3rem) clamp(2.75rem, 4vw, 3.5rem);
   border-block-start: 1px solid var(--band-contrast-rule);
 }
 

@@ -123,9 +123,9 @@
   --text-3xl: clamp(2.15rem, 1.55rem + 2.55vw, 4.1rem);
 
   /* Layout & Spacing */
-  --container-max: 78rem;
-  --gutter: clamp(1rem, 4vw, 3rem);
-  --section-pad-y: clamp(4rem, 7vw, 6.75rem);
+  --container-max: 82rem;
+  --gutter: clamp(1rem, 3.5vw, 2.5rem);
+  --section-pad-y: clamp(2.5rem, 4.2vw, 3.75rem);
   --header-height-initial: 5rem;
   --header-height-compact: 3.85rem;
   --radius-xs: 2px;

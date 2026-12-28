@@ -204,7 +204,6 @@ main > :is(h1)[tabindex="-1"]:focus {
 .band {
   padding-block: var(--section-pad-y);
   overflow-x: clip;
-  scroll-margin-top: var(--header-height-compact);
   border-block-end: 1px solid var(--rule-soft);
 }
 
@@ -241,8 +240,8 @@ main > :is(h1)[tabindex="-1"]:focus {
 
 .section-header {
   display: grid;
-  gap: 1rem;
-  margin-block-end: clamp(2.25rem, 4vw, 3.5rem);
+  gap: 0.75rem;
+  margin-block-end: clamp(1.5rem, 2.5vw, 2rem);
   max-inline-size: 48rem;
 }
 

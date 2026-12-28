@@ -14,8 +14,8 @@ export const REGIONS = {
       'Complete structural and miscellaneous steel detailing in feet-inches, calibrated for North American shop workflows, RFI coordination with the Engineer of Record, and erection safety rules.',
     codes: 'AISC 360, AISC 303, OSHA, AWS D1.1, NISD',
     units: 'Imperial (ft–in) / Dual',
-    deliverables: 'Shop, Erection, ABM, KISS, DSTV/NC1, DXF, IFC',
-    overlap: 'Morning IST / Late-evening IST (EST/CST/PST)',
+    deliverables:
+      'Shop Drawing, Erection Drawing, Single-Part Drawing, ABM, KISS, DSTV/NC1, DXF, IFC, 3D Model, GA Drawing, Fabrication & Part Drawing, BOQ',
   },
   IN: {
     id: 'IN',
@@ -27,8 +27,8 @@ export const REGIONS = {
       'Direct collaboration with Indian fabricators, EPC contractors, and architects on industrial sheds, pipe racks, commercial frames, and custom steelwork — from concept planning to GA and shop releases.',
     codes: 'IS 800 (LSM), IS 875, IS 1893, IS 2062',
     units: 'Metric (mm)',
-    deliverables: 'GA, Fabrication & Part Drawings, BOQ, DXF, NC1',
-    overlap: 'Full IST business day (9:30 AM – 7:00 PM IST)',
+    deliverables:
+      'Shop Drawing, Erection Drawing, Single-Part Drawing, ABM, KISS, DSTV/NC1, DXF, IFC, 3D Model, GA Drawing, Fabrication & Part Drawing, BOQ',
   },
   AU: {
     id: 'AU',
@@ -37,24 +37,11 @@ export const REGIONS = {
     defaultCode: 'AS 4100 / AS/NZS 5131',
     heading: 'Compliant structural steel shop drawings built for Australian yards.',
     description:
-      'Metric detailing for commercial, education, warehouse, and bridge steelwork adhering to Australian Standards, clean workshop marking conventions, and CNC-ready DSTV exports.',
+      'Metric detailing for commercial, education, warehouse, bridge, and noise wall steelwork adhering to Australian Standards, clean workshop marking conventions, and CNC-ready DSTV exports.',
     codes: 'AS 4100, AS/NZS 5131, AS/NZS 1554, AS 1657',
     units: 'Metric (mm)',
-    deliverables: 'Workshop Drawings, Marking Plans, NC1, DXF, IFC',
-    overlap: 'Early morning IST (4–5 hrs direct AEST/AEDT overlap)',
-  },
-  UK: {
-    id: 'UK',
-    shortLabel: 'UK',
-    name: 'United Kingdom',
-    defaultCode: 'BS EN 1993 (Eurocode 3)',
-    heading: 'Precision architectural & structural steel packages for UK fabricators.',
-    description:
-      'From portal industrial buildings to sculpted feature staircases and balustrades, delivered in clear British drafting conventions with sequence-matched GA sets and BIM exchange files.',
-    codes: 'BS EN 1993 (EC3), BS EN 1090, BS 5395',
-    units: 'Metric (mm)',
-    deliverables: 'GA, Assembly & Single-Part Sheets, NC1, IFC, KSS',
-    overlap: 'Afternoon IST (4–5 hrs direct GMT/BST overlap)',
+    deliverables:
+      'Shop Drawing, Erection Drawing, Single-Part Drawing, ABM, KISS, DSTV/NC1, DXF, IFC, 3D Model, GA Drawing, Fabrication & Part Drawing, BOQ',
   },
 };
 
@@ -78,10 +65,10 @@ export const SERVICES = [
     id: 'misc',
     num: '02',
     title: 'Miscellaneous & Architectural Steel',
-    lead: 'High-accuracy detailing for stairs, rails, access platforms, and exposed architectural steel where tight tolerances show.',
+    lead: 'High-accuracy detailing for stairs, rails, hand drill, access platforms, and exposed architectural steel where tight tolerances show.',
     deliverables: [
       'Straight, switchback & cantilevered stairs',
-      'OSHA / AS 1657 / BS 5395 handrails & guardrails',
+      'OSHA / AS 1657 handrails & guardrails',
       'Vertical ladders, safety cages & gates',
       'Grating, checkered plate & trench covers',
       'Pipe-rack supports & canopy framing',
@@ -102,7 +89,7 @@ export const SERVICES = [
       'Clear calculation reports for EOR review',
       'Value-engineering alternatives to cut weld/plate cost',
     ],
-    formats: ['Calc PDF', 'MathCAD', 'IDEA StatiCa', 'Descon'],
+    formats: ['Calc PDF', 'MathCAD', 'Tekla', 'Descon'],
   },
   {
     id: 'fab',
@@ -232,35 +219,13 @@ export const SAMPLE_PROJECTS = [
     note: 'Representative sample portfolio entry — replace with your actual project PDFs and client specs before launch.',
   },
   {
-    id: 'proj-stair-uk',
-    region: 'UK',
-    category: 'Misc. Steel',
-    code: 'BS EN 1993 / BS 5395',
-    title: 'Cantilevered Atrium Feature Staircase',
-    tonnage: '14 Metric Tonnes',
-    software: 'Tekla & AutoCAD',
-    timeline: '2 Weeks',
-    image: 'assets/images/project-stair-uk.jpg',
-    imageAlt: 'Sculptural matte dark steel switchback feature staircase against warm textured plaster walls',
-    summary:
-      'Exposed folded-plate stringer stair and flat-bar balustrade detailed to tight architectural sightline tolerances inside a gallery atrium.',
-    scope: [
-      'Laser-cut folded stringer profiles and concealed landing splices',
-      'Full flat-bar balustrade and offset handrail shop fabrication sheets',
-      'Floor slab embed and concealed anchor coordination',
-      'DXF profiles prepared directly for press-brake and laser shop',
-    ],
-    deliverables: ['GA & Set-Out Plans', 'Laser DXF', 'Shop PDFs', 'Handrail Details'],
-    note: 'Representative sample portfolio entry — customize with real client drawings or redacted stair sheets.',
-  },
-  {
     id: 'proj-connection-in',
     region: 'IN',
     category: 'Connections',
-    code: 'IS 800 / IDEA StatiCa',
+    code: 'IS 800 / Tekla',
     title: 'Heavy Braced Base-Plate & Splice Assembly',
     tonnage: 'Connection Package',
-    software: 'IDEA StatiCa & Tekla',
+    software: 'Tekla',
     timeline: '10 Days',
     image: 'assets/images/project-connection-bim.jpg',
     imageAlt: 'Close-up 3D studio render of a heavy welded steel column base plate assembly with stiffeners and anchor bolts',

@@ -1,6 +1,6 @@
 # Kachhot Engineering Studio (KES)
 
-Modern, zero-backend static website for **Kachhot Engineering Studio (KES)** — a principal-led structural steel consultancy and detailing studio (4+ years' hands-on experience across planning, design, detailing, and manual checking, supported by a small dedicated team in Rajasthan, India) serving **US, India, Australia, and UK** clients.
+Modern, zero-backend static website for **Kachhot Engineering Studio (KES)** — a principal-led structural steel consultancy and detailing studio (4+ years' hands-on experience across planning, design, detailing, and manual checking, supported by a small dedicated team in Rajasthan, India) serving **US, India, and Australia** clients.
 
 Built with **HTML5 + Vanilla CSS + Vanilla ES Modules** (no build step, no backend) and deployed automatically via **GitHub Pages**.
 
@@ -19,8 +19,8 @@ Before designing this site, three established India-based structural steel detai
 ### Common Industry Expectations
 1. **Core value proposition:** accurate, fabrication-ready shop and erection drawings, fast turnaround, code compliance, and CNC/BIM-ready deliverables.
 2. **Primary buyers:** steel fabricators, erectors, general contractors, structural engineering firms, and architects.
-3. **Key trust pillars:** software proficiency (`Tekla`, `SDS/2`, `Revit`, `AutoCAD`), international code fluency (`AISC`, `OSHA`, `AS 4100`, `BS EN 1993`, `IS 800`), sample project dossiers, and quick response SLAs.
-4. **Tailored for a Principal + Small Team:** emphasizes single-point accountability — one engineer planning, designing, modeling, detailing, and personally checking alongside a nimble production team, with clear timezone overlap across India, US, Australia, and UK.
+3. **Key trust pillars:** software proficiency (`Tekla`, `SDS/2`, `Revit`, `AutoCAD`), international code fluency (`AISC`, `OSHA`, `AS 4100`, `IS 800`), sample project dossiers, and quick response SLAs.
+4. **Tailored for a Principal + Small Team:** emphasizes single-point accountability — one engineer planning, designing, modeling, detailing, and personally checking alongside a nimble production team, with clear timezone overlap across India, US, and Australia.
 
 ---
 
