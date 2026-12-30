@@ -94,6 +94,7 @@
 
         <nav class="primary-nav" aria-label="Primary">
           <ul class="primary-nav__list">
+            <li><a class="primary-nav__link" href="#about">About</a></li>
             <li><a class="primary-nav__link" href="#regions">Regions</a></li>
             <li><a class="primary-nav__link" href="#services">Services</a></li>
             <li><a class="primary-nav__link" href="#process">Process</a></li>
@@ -149,45 +150,51 @@
           </a>
         </li>
         <li>
+          <a class="chapter-rail__link" href="#about" aria-label="Jump to About Us">
+            <span class="chapter-rail__dot" aria-hidden="true"></span>
+            <span class="chapter-rail__tooltip" aria-hidden="true">02 About</span>
+          </a>
+        </li>
+        <li>
           <a class="chapter-rail__link" href="#regions" aria-label="Jump to Regions and Codes">
             <span class="chapter-rail__dot" aria-hidden="true"></span>
-            <span class="chapter-rail__tooltip" aria-hidden="true">02 Regions</span>
+            <span class="chapter-rail__tooltip" aria-hidden="true">03 Regions</span>
           </a>
         </li>
         <li>
           <a class="chapter-rail__link" href="#studio" aria-label="Jump to Principal Model">
             <span class="chapter-rail__dot" aria-hidden="true"></span>
-            <span class="chapter-rail__tooltip" aria-hidden="true">03 Studio</span>
+            <span class="chapter-rail__tooltip" aria-hidden="true">04 Studio</span>
           </a>
         </li>
         <li>
           <a class="chapter-rail__link" href="#services" aria-label="Jump to Services">
             <span class="chapter-rail__dot" aria-hidden="true"></span>
-            <span class="chapter-rail__tooltip" aria-hidden="true">04 Services</span>
+            <span class="chapter-rail__tooltip" aria-hidden="true">05 Services</span>
           </a>
         </li>
         <li>
           <a class="chapter-rail__link" href="#process" aria-label="Jump to Process">
             <span class="chapter-rail__dot" aria-hidden="true"></span>
-            <span class="chapter-rail__tooltip" aria-hidden="true">05 Process</span>
+            <span class="chapter-rail__tooltip" aria-hidden="true">06 Process</span>
           </a>
         </li>
         <li>
           <a class="chapter-rail__link" href="#work" aria-label="Jump to Samples">
             <span class="chapter-rail__dot" aria-hidden="true"></span>
-            <span class="chapter-rail__tooltip" aria-hidden="true">06 Samples</span>
+            <span class="chapter-rail__tooltip" aria-hidden="true">07 Samples</span>
           </a>
         </li>
         <li>
           <a class="chapter-rail__link" href="#engagement" aria-label="Jump to Engagement and Timezones">
             <span class="chapter-rail__dot" aria-hidden="true"></span>
-            <span class="chapter-rail__tooltip" aria-hidden="true">07 Terms</span>
+            <span class="chapter-rail__tooltip" aria-hidden="true">08 Terms</span>
           </a>
         </li>
         <li>
           <a class="chapter-rail__link" href="#rfq" aria-label="Jump to Request a Quote">
             <span class="chapter-rail__dot" aria-hidden="true"></span>
-            <span class="chapter-rail__tooltip" aria-hidden="true">08 Quote</span>
+            <span class="chapter-rail__tooltip" aria-hidden="true">09 Quote</span>
           </a>
         </li>
       </ul>
@@ -245,11 +252,62 @@
         </div>
       </section>
 
-      <!-- 02. Regions, Standards & Software Strip (Paper Vellum) -->
-      <section class="band surface-paper" id="regions" data-snap-section aria-labelledby="regions-heading">
+      <!-- 02. About Us (Paper Vellum) -->
+      <section class="band surface-paper deferred-band" id="about" data-snap-section aria-labelledby="about-heading">
+        <div class="container about-grid">
+          <div class="about-main reveal">
+            <span class="eyebrow">02 · About Us</span>
+            <p class="about-brand-line">
+              <span data-brand-name>Kachhot Engineering Studio</span>
+              <span class="about-brand-line__sep" aria-hidden="true">—</span>
+              <span data-contact-city>Rajasthan, India</span>
+            </p>
+            <h2 id="about-heading" tabindex="-1">Your Reliable Steel Detailing Partner.</h2>
+            <ul class="about-disciplines" aria-label="Core disciplines">
+              <li>Structural Steel</li>
+              <li>Design</li>
+              <li>Detailing</li>
+              <li>Checking</li>
+            </ul>
+            <p class="about-copy">
+              <strong>Kachhot Engineering Studio</strong> provides structural steel modeling,
+              detailing, drawing checking, and fabrication-ready deliverables through a coordinated
+              technical team, with direct communication and accountability through its founder.
+            </p>
+          </div>
+
+          <aside class="about-ledger tick-box reveal" aria-label="Studio profile summary">
+            <div>
+              <h3 class="about-ledger__title">Studio Profile</h3>
+              <dl class="about-ledger__grid" style="margin-block-start: 1rem;">
+                <div class="about-ledger__item">
+                  <dt>Practice</dt>
+                  <dd data-brand-name>Kachhot Engineering Studio</dd>
+                </div>
+                <div class="about-ledger__item">
+                  <dt>Focus</dt>
+                  <dd>Design, Detailing &amp; Checking</dd>
+                </div>
+                <div class="about-ledger__item">
+                  <dt>Team Model</dt>
+                  <dd>Coordinated Team · Founder-Led</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="about-commitments" aria-label="Key commitments">
+              <span class="chip chip--light">Founder Accountability</span>
+              <span class="chip chip--light">Fabrication-Ready Outputs</span>
+              <span class="chip chip--light">Manual QA Checking</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 03. Regions, Standards & Software Strip (Paper Alt) -->
+      <section class="band surface-paper-alt" id="regions" data-snap-section aria-labelledby="regions-heading">
         <div class="container">
           <div class="section-header reveal">
-            <span class="eyebrow">02 · Codes &amp; Markets</span>
+            <span class="eyebrow">03 · Codes &amp; Markets</span>
             <h2 id="regions-heading" tabindex="-1">Built for the standards your shop fabricates to.</h2>
             <p class="section-lead">
               Select your region to inspect supported design codes, drafting conventions, and key
@@ -291,8 +349,8 @@
         </div>
       </section>
 
-      <!-- 03. Principal + Small Team Model (Paper Alt) -->
-      <section class="band surface-paper-alt deferred-band" id="studio" data-snap-section aria-labelledby="studio-heading">
+      <!-- 04. Principal + Small Team Model (Paper Vellum) -->
+      <section class="band surface-paper deferred-band" id="studio" data-snap-section aria-labelledby="studio-heading">
         <div class="container studio-split">
           <figure class="studio-photo reveal" style="margin: 0;">
             <img
@@ -309,7 +367,7 @@
           </figure>
 
           <div class="reveal">
-            <span class="eyebrow">03 · Direct Accountability</span>
+            <span class="eyebrow">04 · Direct Accountability</span>
             <h2 id="studio-heading" tabindex="-1">Work with the engineer who plans, details, and checks your steel.</h2>
             <p class="section-lead" style="margin-block-start: 1rem;">
               Large detailing factories route you through sales reps and junior queues. Here, one
@@ -343,11 +401,11 @@
         </div>
       </section>
 
-      <!-- 04. Services & Deliverables Ledger (Cast Slate) -->
+      <!-- 05. Services & Deliverables Ledger (Cast Slate) -->
       <section class="band surface-slate deferred-band" id="services" data-snap-section aria-labelledby="services-heading">
         <div class="container">
           <div class="section-header reveal">
-            <span class="eyebrow">04 · Services &amp; Outputs</span>
+            <span class="eyebrow">05 · Services &amp; Outputs</span>
             <h2 id="services-heading" tabindex="-1">Every deliverable a fabricator, engineer, or contractor expects.</h2>
             <p class="section-lead">
               Select a discipline to inspect exact drawings, calculation packs, and CNC/BIM files
@@ -366,12 +424,12 @@
         </div>
       </section>
 
-      <!-- 05. Pinned 4-Step Lifecycle Process (Paper Vellum) -->
+      <!-- 06. Pinned 4-Step Lifecycle Process (Paper Vellum) -->
       <section class="band surface-paper deferred-band" id="process" data-snap-section aria-labelledby="process-heading">
         <div class="container process-layout">
           <div class="process-rail">
             <div>
-              <span class="eyebrow">05 · How We Deliver</span>
+              <span class="eyebrow">06 · How We Deliver</span>
               <h2 id="process-heading" tabindex="-1">Controlled from scope review to IFC release.</h2>
               <p class="section-lead" style="margin-block-start: 0.9rem;">
                 A predictable four-phase pipeline engineered to surface RFIs early and protect shop
@@ -389,11 +447,11 @@
         </div>
       </section>
 
-      <!-- 06. Interactive Drafting Curtain & Sample Vault (Paper Alt) -->
+      <!-- 07. Interactive Drafting Curtain & Sample Vault (Paper Alt) -->
       <section class="band surface-paper-alt deferred-band" id="work" data-snap-section aria-labelledby="work-heading">
         <div class="container">
           <div class="section-header reveal">
-            <span class="eyebrow">06 · Proof &amp; Sample Vault</span>
+            <span class="eyebrow">07 · Proof &amp; Sample Vault</span>
             <h2 id="work-heading" tabindex="-1">Precision between 3D steel reality and workshop drawing.</h2>
             <p class="section-lead">
               Drag the divider below to compare fabrication linework against built steel geometry,
@@ -471,11 +529,11 @@
         </div>
       </section>
 
-      <!-- 07. Engagement Models & Timezone Overlap (Cast Slate) -->
+      <!-- 08. Engagement Models & Timezone Overlap (Cast Slate) -->
       <section class="band surface-slate deferred-band" id="engagement" data-snap-section aria-labelledby="engagement-heading">
         <div class="container">
           <div class="section-header reveal">
-            <span class="eyebrow">07 · Commercial Clarity</span>
+            <span class="eyebrow">08 · Commercial Clarity</span>
             <h2 id="engagement-heading" tabindex="-1">Straightforward engagement models &amp; global overlap.</h2>
             <p class="section-lead">
               No vague "lowest price guaranteed" promises — just fair engineering rates aligned to
@@ -542,12 +600,12 @@
         </div>
       </section>
 
-      <!-- 08. Simple Email Enquiry Form & Direct WhatsApp Redirect -->
+      <!-- 09. Simple Email Enquiry Form & Direct WhatsApp Redirect -->
       <section class="band surface-paper deferred-band" id="rfq" data-snap-section aria-labelledby="rfq-heading">
         <div class="container rfq-grid">
           <div class="rfq-aside reveal">
             <div>
-              <span class="eyebrow">08 · Start a Project</span>
+              <span class="eyebrow">09 · Start a Project</span>
               <h2 id="rfq-heading" tabindex="-1">Send an enquiry. Get a reply within 24 hours.</h2>
               <p class="section-lead" style="margin-block-start: 0.9rem;">
                 Share a quick overview and the form sends directly to email. Prefer an instant
@@ -733,6 +791,7 @@
           <nav aria-label="Footer navigation">
             <h2 class="footer-heading">Navigation</h2>
             <ul class="footer-links">
+              <li><a href="#about">About Us</a></li>
               <li><a href="#regions">Regions &amp; Codes</a></li>
               <li><a href="#studio">Principal Model</a></li>
               <li><a href="#services">Services &amp; Outputs</a></li>
@@ -804,6 +863,7 @@
         </div>
         <nav aria-label="Mobile navigation">
           <ul class="mobile-nav__list">
+            <li><a class="mobile-nav__link" href="#about">About Us</a></li>
             <li><a class="mobile-nav__link" href="#regions">Regions &amp; Codes</a></li>
             <li><a class="mobile-nav__link" href="#studio">Principal Model</a></li>
             <li><a class="mobile-nav__link" href="#services">Services &amp; Outputs</a></li>

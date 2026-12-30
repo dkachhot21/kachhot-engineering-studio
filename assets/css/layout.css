@@ -650,6 +650,7 @@ main > :is(h1)[tabindex="-1"]:focus {
   .site-header,
   .card,
   .btn,
+  .about-ledger,
   .sample-card,
   .service-row,
   .chapter-rail__list,
